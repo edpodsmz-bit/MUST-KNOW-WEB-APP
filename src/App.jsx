@@ -96,7 +96,7 @@ export default function App() {
   const [revFilter, setRevFilter] = useState('pending'); // 'pending' | 'completed' | 'all'
   const [showAddRevModal, setShowAddRevModal] = useState(false);
   const [newRevTitle, setNewRevTitle] = useState('');
-  const [newRevSubject, setNewRevSubject] = useState('Medicine');
+  const [newRevSubject, setNewRevSubject] = useState('General Medicine');
   const [newRevPearl, setNewRevPearl] = useState('');
   const [quickPearlItem, setQuickPearlItem] = useState(null);
 
