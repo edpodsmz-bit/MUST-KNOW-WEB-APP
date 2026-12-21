@@ -27,6 +27,36 @@ export const EXAMS = ['NEET PG', 'INI-CET', 'FMGE'];
 
 export const SAMPLE_VIDEOS = [
   {
+id: 'vid-rad-1',
+title: 'Radiology – Must-Know Tables',
+subject: 'Radiodiagnosis (Radiology)',
+topic: 'Imaging Terminologies, Radiation Classification & Radiation Doses',
+exam: 'NEET PG • INI-CET • FMGE',
+duration: '01:41',
+uploadedAt: 'Today',
+isRecent: true,
+mustKnow: true,
+instructor: 'ED PODS Faculty',
+accentFrom: '#0891b2',
+accentTo: '#0f172a',
+embedUrl: 'https://www.instagram.com/reel/YOUR_REEL_ID/',
+summary: 'Three high-yield radiology tables covering imaging terminologies, ionising versus non-ionising radiation, and radiation doses of common investigations.',
+timestamps: [
+{ time: '00:00', label: 'Introduction – Three Must-Know Tables' },
+{ time: '00:15', label: 'Imaging Terminologies' },
+{ time: '00:38', label: 'Ionising vs Non-Ionising Radiation' },
+{ time: '01:00', label: 'Radiation Doses' },
+{ time: '01:25', label: 'Active Recall Challenge' },
+],
+pearls: [
+'X-ray: Lucent / Opaque; CT: Hypodense / Hyperdense.',
+'MRI: Hypointense / Hyperintense; USG: Hypoechoic / Hyperechoic.',
+'USG and MRI use non-ionising radiation.',
+'Remember the CT dose sequence: Head – 2, Chest – 5, Abdomen – 10 mSv.',
+'Test yourself by recalling all three tables without looking at the answers.',
+],
+},
+  {
     id: 'vid-1',
     title: 'Acute Coronary Syndrome & ECG Localization',
     subject: 'General Medicine',
