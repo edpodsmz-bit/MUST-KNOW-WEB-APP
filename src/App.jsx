@@ -879,25 +879,46 @@ export default function App() {
               </p>
 
               {!fcRevealed ? (
-                <h2 className="text-lg sm:text-xl font-bold text-white leading-relaxed">
-                  {currentFlashcard.question}
-                </h2>
+                <div className="space-y-3">
+                  {currentFlashcard.frontImage && (
+                    <img
+                      src={currentFlashcard.frontImage}
+                      alt={currentFlashcard.question || 'Flashcard front'}
+                      className="w-full max-h-72 object-contain rounded-2xl bg-[#060E1E] border border-[#1E3354]"
+                    />
+                  )}
+                  {currentFlashcard.question && (
+                    <h2 className="text-lg sm:text-xl font-bold text-white leading-relaxed">
+                      {currentFlashcard.question}
+                    </h2>
+                  )}
+                </div>
               ) : (
                 <div className="space-y-4">
-                  <p className="text-base sm:text-lg font-bold text-cyan-300 leading-relaxed">
-                    {currentFlashcard.answer}
-                  </p>
-                  <div className="rounded-2xl bg-red-500/10 border border-red-500/30 p-3.5">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-red-400 mb-1 flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" /> Must-Know Pearl
+                  {currentFlashcard.backImage && (
+                    <img
+                      src={currentFlashcard.backImage}
+                      alt={currentFlashcard.answer || 'Flashcard back'}
+                      className="w-full max-h-72 object-contain rounded-2xl bg-[#060E1E] border border-cyan-500/30"
+                    />
+                  )}
+                  {currentFlashcard.answer && (
+                    <p className="text-base sm:text-lg font-bold text-cyan-300 leading-relaxed">
+                      {currentFlashcard.answer}
                     </p>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                      {currentFlashcard.pearl}
-                    </p>
-                  </div>
+                  )}
+                  {currentFlashcard.pearl && (
+                    <div className="rounded-2xl bg-red-500/10 border border-red-500/30 p-3.5">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-red-400 mb-1 flex items-center gap-1">
+                        <Sparkles className="w-3 h-3" /> Must-Know Pearl
+                      </p>
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        {currentFlashcard.pearl}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
 
             <div className="flex items-center justify-center text-xs font-medium text-cyan-400/90">
               {fcRevealed ? 'Tap card to hide answer' : 'Tap anywhere on card to reveal answer'}
