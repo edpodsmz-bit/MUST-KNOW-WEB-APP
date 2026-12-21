@@ -2,13 +2,25 @@ import { daysFromNow } from '../utils/dates';
 
 export const SUBJECTS = [
   'All',
-  'Medicine',
+  'Anatomy',
+  'Physiology',
+  'Biochemistry',
   'Pathology',
   'Pharmacology',
-  'Surgery',
-  'Anatomy',
-  'OBG',
+  'Microbiology',
+  'Forensic Medicine & Toxicology',
+  'Community Medicine (Preventive & Social Medicine / PSM)',
+  'Ophthalmology',
+  'Otorhinolaryngology (ENT)',
+  'General Medicine',
+  'General Surgery',
+  'Obstetrics & Gynecology (OBG)',
   'Pediatrics',
+  'Orthopedics',
+  'Dermatology, Venereology & Leprology',
+  'Psychiatry',
+  'Anesthesiology',
+  'Radiodiagnosis (Radiology)',
 ];
 
 export const EXAMS = ['NEET PG', 'INI-CET', 'FMGE'];
