@@ -287,7 +287,18 @@ pearls: [
   },
 ];
 
-export const SAMPLE_FLASHCARDS = [
+export const SAMPLE_FLASHCARDS = [ leave question, answer, or pearl as ''
+  {
+    id: 'fc-rad-img-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Chest X-Ray',
+    exam: 'NEET PG',
+    frontImage: './cards/RAD-1-B',
+    backImage: './cards/RAD-1-F',
+    question: '',
+    answer: '',
+    pearl: '',
+  },
   {
     id: 'fc-1',
     subject: 'Medicine',
