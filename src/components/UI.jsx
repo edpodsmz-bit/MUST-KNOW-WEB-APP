@@ -218,7 +218,31 @@ export function VideoPlayerModal({ video, isCompleted, onClose, onToggleComplete
         {/* Scrollable Content */}
         <div className="overflow-y-auto flex-1">
           {/* Embedded Video Surface */}
-          {video.embedUrl ? (
+         {video.embedUrl && video.embedUrl.includes('instagram.com') ? (
+            <div
+              className="relative w-full aspect-video flex flex-col items-center justify-center p-5 text-center"
+              style={{
+                background: `linear-gradient(145deg, ${video.accentFrom} 0%, #071020 70%, #060E1E 100%)`,
+              }}
+            >
+              <MustKnowBadge />
+              <p className="text-sm sm:text-base font-bold text-white mt-3 max-w-sm">
+                Subscriber-Only Reel on Instagram
+              </p>
+              <p className="text-xs text-slate-300 mt-1 max-w-xs">
+                Opens in the Instagram app so subscribed students can watch seamlessly.
+              </p>
+              <a
+                href={video.embedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-500 to-cyan-500 hover:opacity-90 text-white font-bold text-sm shadow-lg active:scale-95 transition-all"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                Watch on Instagram
+              </a>
+            </div>
+          ) : video.embedUrl ? (
             <div className="relative w-full aspect-video bg-black">
               <iframe
                 src={video.embedUrl}
