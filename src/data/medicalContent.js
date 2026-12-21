@@ -39,7 +39,7 @@ mustKnow: true,
 instructor: 'ED PODS Faculty',
 accentFrom: '#0891b2',
 accentTo: '#0f172a',
-embedUrl: 'https://www.instagram.com/reel/YOUR_REEL_ID/',
+embedUrl: 'https://www.instagram.com/reel/DhMbbWdIKtI/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
 summary: 'Three high-yield radiology tables covering imaging terminologies, ionising versus non-ionising radiation, and radiation doses of common investigations.',
 timestamps: [
 { time: '00:00', label: 'Introduction – Three Must-Know Tables' },
