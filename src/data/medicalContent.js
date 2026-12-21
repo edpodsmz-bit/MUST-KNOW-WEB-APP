@@ -29,7 +29,7 @@ export const SAMPLE_VIDEOS = [
   {
     id: 'vid-1',
     title: 'Acute Coronary Syndrome & ECG Localization',
-    subject: 'Medicine',
+    subject: 'General Medicine',
     topic: 'Cardiology',
     exam: 'NEET PG',
     duration: '14:20',
@@ -113,7 +113,7 @@ export const SAMPLE_VIDEOS = [
   {
     id: 'vid-4',
     title: 'Abdominal Trauma & FAST Exam Essentials',
-    subject: 'Surgery',
+    subject: 'General Surgery',
     topic: 'Trauma',
     exam: 'NEET PG',
     duration: '12:55',
@@ -169,7 +169,7 @@ export const SAMPLE_VIDEOS = [
   {
     id: 'vid-6',
     title: 'Preeclampsia, Eclampsia & HELLP Protocol',
-    subject: 'OBG',
+    subject: 'Obstetrics & Gynecology (OBG)',
     topic: 'High-Risk Obstetrics',
     exam: 'FMGE',
     duration: '15:05',
