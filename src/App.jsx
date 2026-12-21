@@ -751,7 +751,13 @@ export default function App() {
       {filteredVideos.length === 0 ? (
         <div className="rounded-2xl bg-[#0F1E36] border border-[#1E3354] p-8 text-center">
           <BookOpen className="w-8 h-8 text-slate-500 mx-auto mb-2" />
-          <p className="text-sm text-slate-300 font-medium">No pods match your filter.</p>
+          <h3 className="text-base font-bold text-cyan-300">Coming Soon!</h3>
+          <p className="text-sm text-slate-200 mt-1.5">
+            This subject has been selected and is currently under preparation.
+          </p>
+          <p className="text-xs text-slate-400 mt-1">
+            Stay tuned! We’re working on bringing you the content soon.
+          </p>
           <button
             type="button"
             onClick={() => {
