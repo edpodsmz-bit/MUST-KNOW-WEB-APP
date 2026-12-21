@@ -287,7 +287,7 @@ pearls: [
   },
 ];
 
-export const SAMPLE_FLASHCARDS = [ leave question, answer, or pearl as ''
+export const SAMPLE_FLASHCARDS = [ 
   {
     id: 'fc-rad-img-1',
     subject: 'Radiodiagnosis (Radiology)',
