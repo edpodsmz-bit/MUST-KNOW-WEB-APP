@@ -919,6 +919,7 @@ export default function App() {
                   )}
                 </div>
               )}
+            </div>
 
             <div className="flex items-center justify-center text-xs font-medium text-cyan-400/90">
               {fcRevealed ? 'Tap card to hide answer' : 'Tap anywhere on card to reveal answer'}
