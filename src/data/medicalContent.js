@@ -262,56 +262,5 @@ export const REVISION_STAGES = [
 export const STAGE_DAYS = [0, 3, 7, 21];
 
 
-export const DEFAULT_REVISIONS = [
-  {
-    id: 'rev-1',
-    topicTitle: 'Acute Coronary Syndrome & ECG Localization',
-    subject: 'Medicine',
-    stageIndex: 1, // Currently at Day 3: First Recall
-    nextDueDate: daysFromNow(0), // Due Today
-    completedStages: [0],
-    pearl: 'II, III, aVF elevation = Inferior MI. Check V4R before nitrates!',
-    videoId: 'vid-1',
-  },
-  {
-    id: 'rev-2',
-    topicTitle: 'Hypersensitivity Reactions Types I–IV',
-    subject: 'Pathology',
-    stageIndex: 2, // Currently at Day 7: Second Recall
-    nextDueDate: daysFromNow(-1), // Overdue
-    completedStages: [0, 1],
-    pearl: 'Graves & Myasthenia are Type II non-cytotoxic receptor-mediated.',
-    videoId: 'vid-2',
-  },
-  {
-    id: 'rev-3',
-    topicTitle: 'Preeclampsia, Eclampsia & HELLP Protocol',
-    subject: 'OBG',
-    stageIndex: 3, // Currently at Day 21: Final Recall
-    nextDueDate: daysFromNow(5),
-    completedStages: [0, 1, 2],
-    pearl: 'Earliest MgSO4 toxicity = absent patellar reflex. Antidote: Calcium gluconate.',
-    videoId: 'vid-6',
-  },
-  {
-    id: 'rev-4',
-    topicTitle: 'Abdominal Trauma & FAST Exam Essentials',
-    subject: 'Surgery',
-    stageIndex: 0, // Day 0: Learn
-    nextDueDate: daysFromNow(0),
-    completedStages: [],
-    pearl: 'Unstable + positive FAST = immediate exploratory laparotomy.',
-    videoId: 'vid-4',
-  },
-  {
-    id: 'rev-5',
-    topicTitle: 'Neonatal Resuscitation & APGAR Pearls',
-    subject: 'Pediatrics',
-    stageIndex: 4, // Mastered (All 3-7-21 stages complete)
-    nextDueDate: null,
-    completedStages: [0, 1, 2, 3],
-    pearl: 'HR < 60 after 30s effective PPV -> 3:1 chest compressions.',
-    videoId: 'vid-7',
-  },
-];
+export const DEFAULT_REVISIONS = [];
 
