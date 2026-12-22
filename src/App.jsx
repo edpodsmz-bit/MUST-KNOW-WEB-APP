@@ -1635,6 +1635,7 @@ export default function App() {
   /* ==========================================================================
    * MAIN SHELL (Mobile-First Bottom Navigation + Desktop Top Navigation)
    * ========================================================================== */
+  if (!unlocked) return <LoginGate onUnlock={() => setUnlocked(true)} />;
   return (
     <div className="min-h-screen bg-[#060E1E] text-white font-sans flex flex-col selection:bg-cyan-500/30 selection:text-white">
       {/* Top App Bar */}
