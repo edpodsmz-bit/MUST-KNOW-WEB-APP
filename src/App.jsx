@@ -59,7 +59,17 @@ import {
 
 
 function syncFlashcardsIntoRevisions(existingRevisions) {
-  const list = Array.isArray(existingRevisions) ? [...existingRevisions] : [];
+  const cardMap = new Map(SAMPLE_FLASHCARDS.map((c) => [c.id, c]));
+  const list = (Array.isArray(existingRevisions) ? existingRevisions : []).map((r) => {
+    if (!r.flashcardId || !cardMap.has(r.flashcardId)) return r;
+    const card = cardMap.get(r.flashcardId);
+    return {
+      ...r,
+      topicTitle: card.topic || card.question || card.id,
+      subject: card.subject,
+      pearl: card.pearl || card.answer || 'Tap "Open Card" to review this flashcard.',
+    };
+  });
   const existingCardIds = new Set(list.map((r) => r.flashcardId).filter(Boolean));
   const newCardRevisions = SAMPLE_FLASHCARDS.filter((card) => !existingCardIds.has(card.id)).map(
     (card) => ({
