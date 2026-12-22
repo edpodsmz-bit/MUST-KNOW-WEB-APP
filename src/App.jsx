@@ -49,6 +49,7 @@ import {
 } from './data/medicalContent';
 import { daysFromNow, getRelativeDayLabel, isDueOrOverdue } from './utils/dates';
 import { loadPersistedState, savePersistedState } from './utils/storage';
+import { SUBSCRIBERS } from './data/subscribers';
 import {
   ProgressRing,
   SubjectBadge,
