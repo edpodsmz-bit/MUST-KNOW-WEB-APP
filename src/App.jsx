@@ -106,6 +106,14 @@ const INITIAL_STATE = {
  * ============================================================================ */
 
 export default function App() {
+    const [unlocked, setUnlocked] = useState(() => {
+    try {
+      const savedUser = window.localStorage.getItem('ed_pods_unlocked');
+      return Boolean(savedUser && SUBSCRIBERS[savedUser]);
+    } catch {
+      return false;
+    }
+  });
   const [state, setState] = useState(() => {
     const loaded = loadPersistedState(INITIAL_STATE);
     return { ...loaded, revisions: syncFlashcardsIntoRevisions(loaded.revisions) };
