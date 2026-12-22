@@ -104,7 +104,83 @@ const INITIAL_STATE = {
 /* ============================================================================
  * REUSABLE STORAGE HOOK (Wrapped in try/catch for sandbox & private browsing)
  * ============================================================================ */
+function LoginGate({ onUnlock }) {
+  const [user, setUser] = useState('');
+  const [pass, setPass] = useState('');
+  const [error, setError] = useState('');
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const cleanUser = user.trim().toLowerCase();
+    if (SUBSCRIBERS[cleanUser] && SUBSCRIBERS[cleanUser] === pass) {
+      try {
+        window.localStorage.setItem('ed_pods_unlocked', cleanUser);
+      } catch {}
+      onUnlock();
+    } else {
+      setError('Invalid username or password. Please check your message from ED PODS.');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#060E1E] text-white flex items-center justify-center p-4">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-sm rounded-3xl bg-[#0F1E36] border border-[#1E3354] p-6 space-y-4 shadow-2xl"
+      >
+        <div className="text-center">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-red-500 flex items-center justify-center font-black text-white text-lg mx-auto shadow-lg">
+            EP
+          </div>
+          <h1 className="text-lg font-black tracking-wide mt-3">
+            ED PODS{' '}
+            <span className="px-1.5 py-0.5 rounded bg-red-500 text-[10px] font-extrabold uppercase">
+              MUST KNOW
+            </span>
+          </h1>
+          <p className="text-xs text-slate-400 mt-1">Subscriber-only access</p>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-slate-300 mb-1">Username</label>
+          <input
+            type="text"
+            required
+            value={user}
+            onChange={(e) => { setUser(e.target.value); setError(''); }}
+            placeholder="Enter username"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#060E1E] border border-[#1E3354] focus:border-cyan-400 text-sm text-white focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+          <input
+            type="password"
+            required
+            value={pass}
+            onChange={(e) => { setPass(e.target.value); setError(''); }}
+            placeholder="Enter password"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#060E1E] border border-[#1E3354] focus:border-cyan-400 text-sm text-white focus:outline-none"
+          />
+        </div>
+
+        {error && (
+          <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
+            {error}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-red-500 hover:opacity-90 text-white font-bold text-sm shadow-lg active:scale-95 transition-all"
+        >
+          Unlock ED PODS
+        </button>
+      </form>
+    </div>
+  );
+}
 export default function App() {
     const [unlocked, setUnlocked] = useState(() => {
     try {
