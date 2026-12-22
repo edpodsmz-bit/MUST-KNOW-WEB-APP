@@ -291,7 +291,7 @@ export const SAMPLE_FLASHCARDS = [
   {
     id: 'fc-rad-img-1',
     subject: 'Radiodiagnosis (Radiology)',
-    topic: 'Chest X-Ray',
+    topic: 'RADIOLOGY BASICS',
     exam: 'NEET PG',
     frontImage: './cards/RAD-1-B.png',
     backImage: './cards/RAD-1-F.png',
@@ -302,7 +302,7 @@ export const SAMPLE_FLASHCARDS = [
   {
     id: 'fc-rad-img-2',
     subject: 'Radiodiagnosis (Radiology)',
-    topic: 'Chest X-Ray',
+    topic: 'CT BASICS',
     exam: 'NEET PG',
     frontImage: './cards/RAD-2-B.png',
     backImage: './cards/RAD-2-F.png',
