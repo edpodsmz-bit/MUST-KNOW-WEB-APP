@@ -57,6 +57,25 @@ import {
   VideoPlayerModal,
 } from './components/UI';
 
+
+function syncFlashcardsIntoRevisions(existingRevisions) {
+  const list = Array.isArray(existingRevisions) ? [...existingRevisions] : [];
+  const existingCardIds = new Set(list.map((r) => r.flashcardId).filter(Boolean));
+  const newCardRevisions = SAMPLE_FLASHCARDS.filter((card) => !existingCardIds.has(card.id)).map(
+    (card) => ({
+      id: `rev-fc-${card.id}`,
+      topicTitle: card.topic || card.question || card.id,
+      subject: card.subject,
+      stageIndex: 0,
+      nextDueDate: daysFromNow(0),
+      completedStages: [],
+      pearl: card.pearl || card.answer || 'Tap "Open Card" to review this flashcard.',
+      flashcardId: card.id,
+    })
+  );
+  return [...newCardRevisions, ...list];
+}
+
 const INITIAL_STATE = {
   profile: {
     name: 'Dr. Aspirant',
@@ -77,7 +96,10 @@ const INITIAL_STATE = {
  * ============================================================================ */
 
 export default function App() {
-  const [state, setState] = useState(() => loadPersistedState(INITIAL_STATE));
+  const [state, setState] = useState(() => {
+    const loaded = loadPersistedState(INITIAL_STATE);
+    return { ...loaded, revisions: syncFlashcardsIntoRevisions(loaded.revisions) };
+  });
   const [activeTab, setActiveTab] = useState('home');
   const [toast, setToast] = useState(null);
 
@@ -91,6 +113,7 @@ export default function App() {
   const [fcIndex, setFcIndex] = useState(0);
   const [fcRevealed, setFcRevealed] = useState(false);
   const [fcOrder, setFcOrder] = useState(() => SAMPLE_FLASHCARDS.map((c) => c.id));
+  const [pendingCardId, setPendingCardId] = useState(null);
 
   // Spaced Repetition state
   const [revFilter, setRevFilter] = useState('pending'); // 'pending' | 'completed' | 'all'
@@ -214,9 +237,25 @@ export default function App() {
   const currentFlashcard = orderedFlashcards[fcIndex] || orderedFlashcards[0];
 
   useEffect(() => {
+    if (pendingCardId) {
+      const targetIdx = orderedFlashcards.findIndex((c) => c.id === pendingCardId);
+      if (targetIdx !== -1) {
+        setFcIndex(targetIdx);
+        setFcRevealed(false);
+        setPendingCardId(null);
+        return;
+      }
+    }
     setFcIndex(0);
     setFcRevealed(false);
-  }, [fcTopic]);
+  }, [fcTopic, orderedFlashcards, pendingCardId]);
+
+  const openCardFromRevision = (flashcardId) => {
+    setFcTopic('All');
+    setFcRevealed(false);
+    setPendingCardId(flashcardId);
+    setActiveTab('flashcards');
+  };
 
   // Keyboard support for flashcards
   useEffect(() => {
@@ -469,7 +508,7 @@ export default function App() {
   };
 
   const resetAllData = () => {
-    setState(INITIAL_STATE);
+    setState({ ...INITIAL_STATE, revisions: syncFlashcardsIntoRevisions(INITIAL_STATE.revisions) });
     setNameInput(INITIAL_STATE.profile.name);
     setShowResetModal(false);
     showToast('Prototype progress reset.', 'cyan');
@@ -1086,13 +1125,23 @@ export default function App() {
                     </h3>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setQuickPearlItem(item)}
-                    className="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-cyan-300 transition-colors"
-                  >
-                    Recall Pearl
-                  </button>
+                  {item.flashcardId ? (
+                    <button
+                      type="button"
+                      onClick={() => openCardFromRevision(item.flashcardId)}
+                      className="shrink-0 px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[11px] font-bold text-slate-950 transition-colors active:scale-95"
+                    >
+                      Open Card →
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setQuickPearlItem(item)}
+                      className="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-cyan-300 transition-colors"
+                    >
+                      Recall Pearl
+                    </button>
+                  )}
                 </div>
 
                 {/* 3-7-21 Progress Dots */}
