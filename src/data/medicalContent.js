@@ -160,7 +160,7 @@ export const SAMPLE_FLASHCARDS = [
     pearl: '',
   },
     {
-    id: 'fc-rad-img-4,
+    id: 'fc-rad-img-4',
     subject: 'Radiodiagnosis (Radiology)',
     topic: 'USG BASICS', 
     exam: 'NEET PG',
