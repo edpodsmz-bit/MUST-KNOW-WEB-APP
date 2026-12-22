@@ -159,6 +159,17 @@ export const SAMPLE_FLASHCARDS = [
     answer: '',
     pearl: '',
   },
+    {
+    id: 'fc-rad-img-4,
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'USG BASICS', 
+    exam: 'NEET PG',
+    frontImage: './cards/8307D917-4E66-40A6-ACE1-5B097DC52F1F.png',
+    backImage: './cards/1ED5E727-DF09-4C57-8029-1BA7CAF64426.png',
+    question: '',
+    answer: '',
+    pearl: '',
+  },
 ];
 
 export const SAMPLE_MCQS = [
