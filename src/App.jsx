@@ -138,7 +138,6 @@ export default function App() {
   const [fcIndex, setFcIndex] = useState(0);
   const [fcRevealed, setFcRevealed] = useState(false);
   const [fcOrder, setFcOrder] = useState(() => SAMPLE_FLASHCARDS.map((c) => c.id));
-  const [pendingCardId, setPendingCardId] = useState(null);
 
   // Spaced Repetition state
   const [revFilter, setRevFilter] = useState('pending'); // 'pending' | 'completed' | 'all'
@@ -304,24 +303,14 @@ export default function App() {
 
   const currentFlashcard = orderedFlashcards[fcIndex] || orderedFlashcards[0];
 
-  useEffect(() => {
-    if (pendingCardId) {
-      const targetIdx = orderedFlashcards.findIndex((c) => c.id === pendingCardId);
-      if (targetIdx !== -1) {
-        setFcIndex(targetIdx);
-        setFcRevealed(false);
-        setPendingCardId(null);
-        return;
-      }
-    }
-    setFcIndex(0);
-    setFcRevealed(false);
-  }, [fcTopic, orderedFlashcards, pendingCardId]);
-
   const openCardFromRevision = (flashcardId) => {
+    const allOrderedIds = fcOrder.filter((id) =>
+      SAMPLE_FLASHCARDS.some((c) => c.id === id)
+    );
+    const targetIdx = allOrderedIds.indexOf(flashcardId);
     setFcTopic('All');
+    setFcIndex(targetIdx >= 0 ? targetIdx : 0);
     setFcRevealed(false);
-    setPendingCardId(flashcardId);
     setActiveTab('flashcards');
   };
 
@@ -921,7 +910,11 @@ export default function App() {
               <button
                 key={topic}
                 type="button"
-                onClick={() => setFcTopic(topic)}
+                onClick={() => {
+                  setFcTopic(topic);
+                  setFcIndex(0);
+                  setFcRevealed(false);
+                }}
                 className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   active
                     ? 'bg-red-500 text-white'
