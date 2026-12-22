@@ -48,8 +48,11 @@ import {
   DEFAULT_REVISIONS,
 } from './data/medicalContent';
 import { daysFromNow, getRelativeDayLabel, isDueOrOverdue } from './utils/dates';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from './firebase';
+import { loadUserProgress, saveUserProgress } from './utils/cloudSync';
 import { loadPersistedState, savePersistedState } from './utils/storage';
-import { SUBSCRIBERS } from './data/subscribers';
+import { LoginGate } from './components/LoginGate';
 import {
   ProgressRing,
   SubjectBadge,
@@ -61,16 +64,23 @@ import {
 
 function syncFlashcardsIntoRevisions(existingRevisions) {
   const cardMap = new Map(SAMPLE_FLASHCARDS.map((c) => [c.id, c]));
-  const list = (Array.isArray(existingRevisions) ? existingRevisions : []).map((r) => {
-    if (!r.flashcardId || !cardMap.has(r.flashcardId)) return r;
-    const card = cardMap.get(r.flashcardId);
-    return {
-      ...r,
-      topicTitle: card.topic || card.question || card.id,
-      subject: card.subject,
-      pearl: card.pearl || card.answer || 'Tap "Open Card" to review this flashcard.',
-    };
-  });
+  const videoIds = new Set(SAMPLE_VIDEOS.map((v) => v.id));
+  const list = (Array.isArray(existingRevisions) ? existingRevisions : [])
+    .filter((r) => {
+      if (r.flashcardId && !cardMap.has(r.flashcardId)) return false;
+      if (r.videoId && !videoIds.has(r.videoId)) return false;
+      return true;
+    })
+    .map((r) => {
+      if (!r.flashcardId || !cardMap.has(r.flashcardId)) return r;
+      const card = cardMap.get(r.flashcardId);
+      return {
+        ...r,
+        topicTitle: card.topic || card.question || card.id,
+        subject: card.subject,
+        pearl: card.pearl || card.answer || 'Tap "Open Card" to review this flashcard.',
+      };
+    });
   const existingCardIds = new Set(list.map((r) => r.flashcardId).filter(Boolean));
   const newCardRevisions = SAMPLE_FLASHCARDS.filter((card) => !existingCardIds.has(card.id)).map(
     (card) => ({
@@ -105,96 +115,16 @@ const INITIAL_STATE = {
 /* ============================================================================
  * REUSABLE STORAGE HOOK (Wrapped in try/catch for sandbox & private browsing)
  * ============================================================================ */
-function LoginGate({ onUnlock }) {
-  const [user, setUser] = useState('');
-  const [pass, setPass] = useState('');
-  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const cleanUser = user.trim().toLowerCase();
-    if (SUBSCRIBERS[cleanUser] && SUBSCRIBERS[cleanUser] === pass) {
-      try {
-        window.localStorage.setItem('ed_pods_unlocked', cleanUser);
-      } catch {}
-      onUnlock();
-    } else {
-      setError('Invalid username or password. Please check your message from ED PODS.');
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-[#060E1E] text-white flex items-center justify-center p-4">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-3xl bg-[#0F1E36] border border-[#1E3354] p-6 space-y-4 shadow-2xl"
-      >
-        <div className="text-center">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-red-500 flex items-center justify-center font-black text-white text-lg mx-auto shadow-lg">
-            EP
-          </div>
-          <h1 className="text-lg font-black tracking-wide mt-3">
-            ED PODS{' '}
-            <span className="px-1.5 py-0.5 rounded bg-red-500 text-[10px] font-extrabold uppercase">
-              MUST KNOW
-            </span>
-          </h1>
-          <p className="text-xs text-slate-400 mt-1">Subscriber-only access</p>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">Username</label>
-          <input
-            type="text"
-            required
-            value={user}
-            onChange={(e) => { setUser(e.target.value); setError(''); }}
-            placeholder="Enter username"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#060E1E] border border-[#1E3354] focus:border-cyan-400 text-sm text-white focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
-          <input
-            type="password"
-            required
-            value={pass}
-            onChange={(e) => { setPass(e.target.value); setError(''); }}
-            placeholder="Enter password"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#060E1E] border border-[#1E3354] focus:border-cyan-400 text-sm text-white focus:outline-none"
-          />
-        </div>
-
-        {error && (
-          <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
-            {error}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-red-500 hover:opacity-90 text-white font-bold text-sm shadow-lg active:scale-95 transition-all"
-        >
-          Unlock ED PODS
-        </button>
-      </form>
-    </div>
-  );
-}
 export default function App() {
-    const [unlocked, setUnlocked] = useState(() => {
-    try {
-      const savedUser = window.localStorage.getItem('ed_pods_unlocked');
-      return Boolean(savedUser && SUBSCRIBERS[savedUser]);
-    } catch {
-      return false;
-    }
-  });
   const [state, setState] = useState(() => {
     const loaded = loadPersistedState(INITIAL_STATE);
     return { ...loaded, revisions: syncFlashcardsIntoRevisions(loaded.revisions) };
   });
+  const [authUser, setAuthUser] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [cloudReady, setCloudReady] = useState(false);
+  const [syncStatus, setSyncStatus] = useState('idle'); // 'idle' | 'saving' | 'saved' | 'error'
   const [activeTab, setActiveTab] = useState('home');
   const [toast, setToast] = useState(null);
 
@@ -228,9 +158,52 @@ export default function App() {
   const [nameInput, setNameInput] = useState(state.profile.name);
   const [showResetModal, setShowResetModal] = useState(false);
 
+  // Listen for Firebase subscriber login/logout
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, async (user) => {
+      setAuthUser(user);
+      setAuthReady(true);
+      if (!user) {
+        setCloudReady(false);
+        setSyncStatus('idle');
+        return;
+      }
+      try {
+        const cloudData = await loadUserProgress(user.uid, INITIAL_STATE);
+        setState({
+          ...cloudData,
+          profile: {
+            ...cloudData.profile,
+            name:
+              cloudData.profile?.name && cloudData.profile.name !== 'Dr. Aspirant'
+                ? cloudData.profile.name
+                : user.email?.split('@')[0] || 'Dr. Aspirant',
+          },
+          revisions: syncFlashcardsIntoRevisions(cloudData.revisions),
+        });
+        setNameInput(cloudData.profile?.name || user.email?.split('@')[0] || 'Dr. Aspirant');
+        setSyncStatus('saved');
+      } catch {
+        setSyncStatus('error');
+      } finally {
+        setCloudReady(true);
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  // Save locally immediately + sync to Cloud Firestore (debounced) when signed in
   useEffect(() => {
     savePersistedState(state);
-  }, [state]);
+    if (!authUser || !cloudReady) return;
+    setSyncStatus('saving');
+    const timer = window.setTimeout(() => {
+      saveUserProgress(authUser.uid, state)
+        .then(() => setSyncStatus('saved'))
+        .catch(() => setSyncStatus('error'));
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [state, authUser, cloudReady]);
 
   const showToast = useCallback((message, type = 'cyan') => {
     setToast({ message, type });
@@ -1697,6 +1670,27 @@ export default function App() {
         </p>
       </section>
 
+      {/* Cloud Account & Sign Out */}
+      <section className="rounded-2xl bg-[#0F1E36] border border-[#1E3354] p-4 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-bold text-white truncate">{authUser?.email}</p>
+          <p className="text-[11px] text-slate-400 mt-0.5">
+            {syncStatus === 'saving'
+              ? 'Syncing progress to cloud...'
+              : syncStatus === 'error'
+              ? 'Cloud sync paused (check Firestore rules)'
+              : 'Synced to cloud across all devices ✓'}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => signOut(auth)}
+          className="shrink-0 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 border border-slate-700 hover:border-red-500/40 text-xs font-bold text-slate-200 hover:text-red-300 transition-colors"
+        >
+          Sign Out
+        </button>
+      </section>
+
       {/* Data Controls */}
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button
@@ -1718,9 +1712,24 @@ export default function App() {
   );
 
   /* ==========================================================================
+   * AUTH GUARD (Firebase Subscriber Login)
+   * ========================================================================== */
+  if (!authReady || (authUser && !cloudReady)) {
+    return (
+      <div className="min-h-screen bg-[#060E1E] text-white flex flex-col items-center justify-center p-4 gap-3">
+        <div className="w-10 h-10 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin" />
+        <p className="text-xs font-semibold text-slate-300">
+          {authUser ? 'Syncing your study progress...' : 'Loading ED PODS...'}
+        </p>
+      </div>
+    );
+  }
+
+  if (!authUser) return <LoginGate />;
+
+  /* ==========================================================================
    * MAIN SHELL (Mobile-First Bottom Navigation + Desktop Top Navigation)
    * ========================================================================== */
-  if (!unlocked) return <LoginGate onUnlock={() => setUnlocked(true)} />;
   return (
     <div className="min-h-screen bg-[#060E1E] text-white font-sans flex flex-col selection:bg-cyan-500/30 selection:text-white">
       {/* Top App Bar */}
