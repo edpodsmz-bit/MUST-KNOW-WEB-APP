@@ -148,6 +148,17 @@ export const SAMPLE_FLASHCARDS = [
     answer: '',
     pearl: '',
   },
+  {
+    id: 'fc-rad-img-3,
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI BASICS', // 
+    exam: 'NEET PG',
+    frontImage: './cards/RAD-3-B.jpeg',
+    backImage: './cards/RAD-3-F.jpeg',
+    question: '',
+    answer: '',
+    pearl: '',
+  },
 ];
 
 export const SAMPLE_MCQS = [
