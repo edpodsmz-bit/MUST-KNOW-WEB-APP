@@ -147,11 +147,11 @@ export default function App() {
   const [newRevPearl, setNewRevPearl] = useState('');
   const [quickPearlItem, setQuickPearlItem] = useState(null);
 
-// MCQ state
-const [mcqSubject, setMcqSubject] = useState('All');
-const [mcqTopic, setMcqTopic] = useState('All');
-const [mcqIndex, setMcqIndex] = useState(0);
-const [showMcqPalette, setShowMcqPalette] = useState(false);
+  // MCQ state
+  const [mcqSubject, setMcqSubject] = useState('All');
+  const [mcqVideoId, setMcqVideoId] = useState('All');
+  const [mcqIndex, setMcqIndex] = useState(0);
+  const [showMcqPalette, setShowMcqPalette] = useState(false);
 
   // Profile state
   const [editingName, setEditingName] = useState(false);
@@ -315,6 +315,44 @@ const [showMcqPalette, setShowMcqPalette] = useState(false);
     setActiveTab('flashcards');
   };
 
+  const openFlashcardForVideo = (video) => {
+    const allOrderedIds = fcOrder.filter((id) =>
+      SAMPLE_FLASHCARDS.some((c) => c.id === id)
+    );
+    const match =
+      SAMPLE_FLASHCARDS.find((c) => c.videoId === video.id) ||
+      SAMPLE_FLASHCARDS.find((c) => c.topic === video.topic) ||
+      SAMPLE_FLASHCARDS.find((c) => c.subject === video.subject);
+
+    if (!match) {
+      showToast('Flashcard for this video is coming soon!', 'slate');
+      return;
+    }
+
+    const targetIdx = allOrderedIds.indexOf(match.id);
+    setFcTopic('All');
+    setFcIndex(targetIdx >= 0 ? targetIdx : 0);
+    setFcRevealed(false);
+    setSelectedVideo(null);
+    setActiveTab('flashcards');
+  };
+
+  const openMcqsForVideo = (video) => {
+    const hasMcqs = SAMPLE_MCQS.some(
+      (q) => q.videoId === video.id || q.topic === video.topic
+    );
+    if (!hasMcqs) {
+      showToast('MCQs for this video are coming soon!', 'slate');
+      return;
+    }
+
+    setMcqSubject(video.subject);
+    setMcqVideoId(video.id);
+    setMcqIndex(0);
+    setSelectedVideo(null);
+    setActiveTab('mcq');
+  };
+
   // Keyboard support for flashcards
   useEffect(() => {
     if (activeTab !== 'flashcards') return;
@@ -335,31 +373,25 @@ const [showMcqPalette, setShowMcqPalette] = useState(false);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeTab, orderedFlashcards.length]);
 
-  const mcqTopics = useMemo(() => {
-  const pool =
-    mcqSubject === 'All'
-      ? SAMPLE_MCQS
-      : SAMPLE_MCQS.filter((q) => q.subject === mcqSubject);
-  return ['All', ...Array.from(new Set(pool.map((q) => q.topic).filter(Boolean)))];
-}, [mcqSubject]);
+  const mcqVideoTopics = useMemo(() => {
+    return SAMPLE_VIDEOS.filter(
+      (v) => mcqSubject === 'All' || v.subject === mcqSubject
+    );
+  }, [mcqSubject]);
 
-const filteredMcqs = useMemo(() => {
-  return SAMPLE_MCQS.filter((q) => {
-    const matchSubject = mcqSubject === 'All' || q.subject === mcqSubject;
-    const matchTopic = mcqTopic === 'All' || q.topic === mcqTopic;
-    return matchSubject && matchTopic;
-  });
-}, [mcqSubject, mcqTopic]);
+  const filteredMcqs = useMemo(() => {
+    return SAMPLE_MCQS.filter((q) => {
+      const matchSubject = mcqSubject === 'All' || q.subject === mcqSubject;
+      const matchVideo = mcqVideoId === 'All' || q.videoId === mcqVideoId;
+      return matchSubject && matchVideo;
+    });
+  }, [mcqSubject, mcqVideoId]);
 
-const currentMcq = filteredMcqs[mcqIndex] || filteredMcqs[0];
+  const currentMcq = filteredMcqs[mcqIndex] || filteredMcqs[0];
 
-useEffect(() => {
-  setMcqTopic('All');
-}, [mcqSubject]);
-
-useEffect(() => {
-  setMcqIndex(0);
-}, [mcqSubject, mcqTopic]);
+  useEffect(() => {
+    setMcqIndex(0);
+  }, [mcqSubject, mcqVideoId]);
 
   const filteredRevisions = useMemo(() => {
     if (revFilter === 'pending') return pendingRevisions;
@@ -1338,11 +1370,14 @@ useEffect(() => {
 
         {/* Subject Filter */}
         <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-          {['All', ...Array.from(new Set(SAMPLE_MCQS.map((q) => q.subject)))].map((subj) => (
+          {['All', ...Array.from(new Set(SAMPLE_VIDEOS.map((v) => v.subject)))].map((subj) => (
             <button
               key={subj}
               type="button"
-              onClick={() => setMcqSubject(subj)}
+              onClick={() => {
+                setMcqSubject(subj);
+                setMcqVideoId('All');
+              }}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                 mcqSubject === subj
                   ? 'bg-cyan-500 text-slate-950'
@@ -1353,26 +1388,39 @@ useEffect(() => {
             </button>
           ))}
         </div>
-        
-        {/* Topic Filter */}
-{mcqSubject !== 'All' && (
-  <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-    {mcqTopics.map((topic) => (
-      <button
-        key={topic}
-        type="button"
-        onClick={() => setMcqTopic(topic)}
-        className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-          mcqTopic === topic
-            ? 'bg-emerald-500 text-slate-950'
-            : 'bg-[#0F1E36] text-slate-300 border border-[#1E3354]'
-        }`}
-      >
-        {topic}
-      </button>
-    ))}
-  </div>
-)}
+
+        {/* Video Topic Layer */}
+        {mcqSubject !== 'All' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {mcqVideoTopics.map((video) => {
+              const topicMcqs = SAMPLE_MCQS.filter((q) => q.videoId === video.id);
+              const answered = topicMcqs.filter(
+                (q) => state.mcqAnswers[q.id] !== undefined
+              ).length;
+              const active = mcqVideoId === video.id;
+
+              return (
+                <button
+                  key={video.id}
+                  type="button"
+                  onClick={() => setMcqVideoId(video.id)}
+                  className={`text-left p-3.5 rounded-2xl border transition-all ${
+                    active
+                      ? 'bg-emerald-500/15 border-emerald-400 text-white'
+                      : 'bg-[#0F1E36] border-[#1E3354] text-slate-200 hover:border-cyan-400/50'
+                  }`}
+                >
+                  <div className="text-xs font-bold leading-snug">{video.topic}</div>
+                  <div className="text-[11px] text-slate-400 mt-1">
+                    {topicMcqs.length > 0
+                      ? `${answered}/${topicMcqs.length} answered`
+                      : 'Coming soon (0/10)'}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Jump Palette */}
         {showMcqPalette && (
@@ -1417,6 +1465,11 @@ useEffect(() => {
         )}
 
         {/* Active MCQ Card */}
+        {!currentMcq && (
+          <div className="rounded-3xl bg-[#0F1E36] border border-[#1E3354] p-8 text-center text-sm text-slate-400">
+            Questions for this video topic are coming soon.
+          </div>
+        )}
         {currentMcq && (
           <div className="rounded-3xl bg-[#0F1E36] border border-[#1E3354] p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
@@ -1425,6 +1478,11 @@ useEffect(() => {
                   Q{mcqIndex + 1}/{filteredMcqs.length}
                 </span>
                 <SubjectBadge subject={currentMcq.subject} />
+                {currentMcq.topic && (
+                  <span className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300">
+                    {currentMcq.topic}
+                  </span>
+                )}
                 <ExamTag exam={currentMcq.exam} />
               </div>
               <button
@@ -1875,9 +1933,18 @@ useEffect(() => {
           video={selectedVideo}
           isCompleted={state.completedVideos.includes(selectedVideo.id)}
           inRevision={state.revisions.some((r) => r.videoId === selectedVideo.id)}
+          hasFlashcard={SAMPLE_FLASHCARDS.some(
+            (c) =>
+              c.videoId === selectedVideo.id ||
+              c.topic === selectedVideo.topic ||
+              c.subject === selectedVideo.subject
+          )}
+          mcqCount={SAMPLE_MCQS.filter((q) => q.videoId === selectedVideo.id).length}
           onClose={() => setSelectedVideo(null)}
           onToggleComplete={toggleVideoComplete}
           onAddToRevision={addVideoToRevision}
+          onOpenFlashcard={openFlashcardForVideo}
+          onOpenMcqs={openMcqsForVideo}
         />
       )}
 
