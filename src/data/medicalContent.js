@@ -207,11 +207,423 @@ export const SAMPLE_FLASHCARDS = [
   },
 ];
 
-export const SAMPLE_MCQS = [
-    // ==========================================
+export const MCQS = [
+
+  // =====================================================
+  // MUST KNOW 1 – RADIOLOGY BASICS
+  // VIDEO ID: vid-rad-1
+  // =====================================================
+
+  {
+    id: 'mcq-rad-1-1',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'The term used to describe a black appearance on a CT scan is:',
+    options: ['Hyperechoic', 'Hypodense', 'Hypointense', 'Radiolucent'],
+    correctIndex: 1,
+    explanation: 'On CT, low-attenuation areas appear dark and are described as hypodense, while high-attenuation areas appear bright and are described as hyperdense.',
+    pearl: 'CT: Hypodense = Dark; Hyperdense = Bright.'
+  },
+  {
+    id: 'mcq-rad-1-2',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'A bright appearance on MRI is described as:',
+    options: ['Hypointense', 'Hypoechoic', 'Hyperintense', 'Hyperdense'],
+    correctIndex: 2,
+    explanation: 'MRI uses signal intensity terminology. Bright areas are described as hyperintense, whereas dark areas are hypointense.',
+    pearl: 'MRI: Hypointense = Dark; Hyperintense = Bright.'
+  },
+  {
+    id: 'mcq-rad-1-3',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'The correct terminology for a black appearance on ultrasonography is:',
+    options: ['Hypodense', 'Anechoic', 'Hypointense', 'Lucent'],
+    correctIndex: 1,
+    explanation: 'Anechoic structures produce no internal echoes and appear black on ultrasonography. Hypoechoic structures are relatively dark compared with surrounding tissues.',
+    pearl: 'USG: Anechoic = Black; Hyperechoic = Bright.'
+  },
+  {
+    id: 'mcq-rad-1-4',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which of the following imaging modalities uses non-ionising radiation?',
+    options: ['CT scan', 'Mammography', 'MRI', 'DEXA scan'],
+    correctIndex: 2,
+    explanation: 'MRI uses magnetic fields and radiofrequency pulses rather than ionising radiation. Ultrasonography also uses non-ionising energy.',
+    pearl: 'Non-ionising imaging: MRI and USG.'
+  },
+  {
+    id: 'mcq-rad-1-5',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which of the following is an X-ray-based imaging investigation?',
+    options: ['MRI', 'Ultrasonography', 'SPECT', 'Mammography'],
+    correctIndex: 3,
+    explanation: 'Mammography uses X-rays and therefore involves ionising radiation.',
+    pearl: 'Mammography = X-ray-based imaging.'
+  },
+  {
+    id: 'mcq-rad-1-6',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which of the following is associated with gamma-ray-based nuclear medicine imaging?',
+    options: ['CT scan', 'SPECT', 'MRI', 'Mammography'],
+    correctIndex: 1,
+    explanation: 'SPECT uses gamma photons emitted by administered radiopharmaceuticals to generate tomographic images.',
+    pearl: 'SPECT = Single Photon Emission Computed Tomography.'
+  },
+  {
+    id: 'mcq-rad-1-7',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'What is the approximate effective radiation dose of a CT head?',
+    options: ['0.02 mSv', '0.07 mSv', '2 mSv', '10 mSv'],
+    correctIndex: 2,
+    explanation: 'A typical CT head examination has an approximate effective radiation dose of 2 mSv, although the actual dose varies by protocol.',
+    pearl: 'CT Head ≈ 2 mSv.'
+  },
+  {
+    id: 'mcq-rad-1-8',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which is the correct approximate radiation dose sequence for CT head, CT chest and CT abdomen, respectively?',
+    options: ['2, 5, 10 mSv', '5, 2, 10 mSv', '2, 10, 5 mSv', '1, 5, 15 mSv'],
+    correctIndex: 0,
+    explanation: 'Approximate effective doses are CT head 2 mSv, CT chest 5 mSv and CT abdomen 10 mSv. Actual doses vary with scanning protocol.',
+    pearl: 'Remember: Head – 2, Chest – 5, Abdomen – 10 mSv.'
+  },
+  {
+    id: 'mcq-rad-1-9',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'What is the approximate effective radiation dose of a chest X-ray?',
+    options: ['0.02 mSv', '0.5 mSv', '1 mSv', '2 mSv'],
+    correctIndex: 0,
+    explanation: 'A standard chest X-ray has an approximate effective radiation dose of 0.02 mSv.',
+    pearl: 'Chest X-ray ≈ 0.02 mSv.'
+  },
+  {
+    id: 'mcq-rad-1-10',
+    videoId: 'vid-rad-1',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must Know 1 – RADIOLOGY BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which investigation has an approximate effective radiation dose of 10–12 mSv?',
+    options: ['CT head', 'Mammography', 'PET scan', 'IVP'],
+    correctIndex: 2,
+    explanation: 'A PET examination may have an approximate effective dose of 10–12 mSv, depending on the radiopharmaceutical and protocol.',
+    pearl: 'PET scan ≈ 10–12 mSv (protocol dependent).'
+  },
+
+
+  // =====================================================
+  // MUST-KNOW 2 – CT BASICS
+  // VIDEO ID: vid-rad-2
+  // =====================================================
+
+  {
+    id: 'mcq-rad-2-1',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which CT technique is performed without intravenous contrast?',
+    options: ['NCCT', 'CECT', 'HRCT', 'CT Angiography'],
+    correctIndex: 0,
+    explanation: 'NCCT (Non-Contrast CT) is performed without intravenous contrast administration.',
+    pearl: 'NCCT = No IV contrast.'
+  },
+  {
+    id: 'mcq-rad-2-2',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which contrast agent is commonly administered intravenously during CECT?',
+    options: ['Barium sulphate', 'Iodinated contrast', 'Gadolinium', 'Air'],
+    correctIndex: 1,
+    explanation: 'CECT (Contrast-Enhanced CT) commonly uses intravenous iodinated contrast to enhance visualization of vascular and soft tissue structures.',
+    pearl: 'CECT = IV iodinated contrast.'
+  },
+  {
+    id: 'mcq-rad-2-3',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which CT technique provides detailed evaluation of lung parenchyma?',
+    options: ['NCCT brain', 'CECT abdomen', 'HRCT chest', 'CT urography'],
+    correctIndex: 2,
+    explanation: 'HRCT (High-Resolution CT) provides detailed visualization of lung parenchyma, particularly the interstitial structures and small airways.',
+    pearl: 'HRCT = Detailed lung parenchymal imaging.'
+  },
+  {
+    id: 'mcq-rad-2-4',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'What is the Hounsfield Unit (HU) value of water?',
+    options: ['-1000', '-100', '0', '+1000'],
+    correctIndex: 2,
+    explanation: 'Water is assigned a reference attenuation value of 0 HU on CT.',
+    pearl: 'Water = 0 HU; Air = -1000 HU.'
+  },
+  {
+    id: 'mcq-rad-2-5',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'What is the approximate HU range of acute blood on a non-contrast CT scan?',
+    options: ['0–10 HU', '20–30 HU', '60–90 HU', '100–300 HU'],
+    correctIndex: 2,
+    explanation: 'Acute blood commonly appears hyperattenuating, with an approximate attenuation of 60–90 HU. The value can vary with haematocrit and other factors.',
+    pearl: 'Acute blood ≈ 60–90 HU.'
+  },
+  {
+    id: 'mcq-rad-2-6',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Periventricular intracranial calcification is classically associated with which congenital infection?',
+    options: ['Toxoplasmosis', 'Cytomegalovirus (CMV)', 'Tuberculosis', 'Neurocysticercosis'],
+    correctIndex: 1,
+    explanation: 'Congenital CMV infection is classically associated with periventricular intracranial calcifications.',
+    pearl: 'Periventricular calcification = CMV.'
+  },
+  {
+    id: 'mcq-rad-2-7',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Diffuse intracranial parenchymal calcifications are classically associated with:',
+    options: ['CMV', 'Toxoplasmosis', 'Rubella', 'Syphilis'],
+    correctIndex: 1,
+    explanation: 'Congenital toxoplasmosis is classically associated with diffuse or scattered intracranial parenchymal calcifications.',
+    pearl: 'Diffuse parenchymal calcification = Toxoplasmosis.'
+  },
+  {
+    id: 'mcq-rad-2-8',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'What is the first-line imaging investigation for suspected gallstones?',
+    options: ['NCCT abdomen', 'CECT abdomen', 'Ultrasonography', 'MRI brain'],
+    correctIndex: 2,
+    explanation: 'Ultrasonography is the first-line imaging investigation for suspected gallstones.',
+    pearl: 'Gallstones = USG.'
+  },
+  {
+    id: 'mcq-rad-2-9',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which imaging modality is generally preferred initially for a suspected radiopaque metallic foreign body?',
+    options: ['MRI', 'X-ray', 'HRCT', 'CECT'],
+    correctIndex: 1,
+    explanation: 'Plain X-ray is generally the initial investigation for a suspected radiopaque metallic foreign body. CT may be required for further localization or evaluation.',
+    pearl: 'Metallic foreign body = Initial X-ray.'
+  },
+  {
+    id: 'mcq-rad-2-10',
+    videoId: 'vid-rad-2',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Must-Know 2 CT BASICS',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which is the preferred initial imaging investigation for acute intracranial haemorrhage following head trauma?',
+    options: ['CECT brain', 'MRI brain', 'NCCT brain', 'HRCT brain'],
+    correctIndex: 2,
+    explanation: 'NCCT brain is the preferred initial imaging investigation in acute head trauma for detecting acute intracranial haemorrhage.',
+    pearl: 'Acute head trauma with suspected haemorrhage = NCCT brain.'
+  },
+
+
+  // =====================================================
+  // MUST-KNOW 3 – MRI SEQUENCES
+  // VIDEO ID: vid-rad-3
+  // =====================================================
+
+  {
+    id: 'mcq-rad-3-1',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which of the following structures appears hyperintense on a T1-weighted MRI image?',
+    options: ['CSF', 'Fat', 'Cortical bone', 'Air'],
+    correctIndex: 1,
+    explanation: 'Fat appears hyperintense on T1-weighted MRI, whereas simple CSF appears hypointense.',
+    pearl: 'T1: Fat bright, fluid dark.'
+  },
+  {
+    id: 'mcq-rad-3-2',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which MRI sequence suppresses the signal from CSF while maintaining the hyperintensity of many pathological lesions?',
+    options: ['T1-weighted imaging', 'T2-weighted imaging', 'FLAIR', 'DWI'],
+    correctIndex: 2,
+    explanation: 'FLAIR (Fluid Attenuated Inversion Recovery) is a T2-weighted sequence in which CSF signal is suppressed, making periventricular and other lesions more conspicuous.',
+    pearl: 'FLAIR = T2-weighted imaging with CSF suppression.'
+  },
+  {
+    id: 'mcq-rad-3-3',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'A patient with suspected bone marrow edema undergoes MRI. Which sequence is particularly useful for detecting this finding?',
+    options: ['T1-weighted imaging', 'STIR', 'SWI', 'DTI'],
+    correctIndex: 1,
+    explanation: 'STIR (Short Tau Inversion Recovery) suppresses fat signal and highlights fluid-related changes such as bone marrow edema.',
+    pearl: 'STIR = Fat suppression + bone marrow edema detection.'
+  },
+  {
+    id: 'mcq-rad-3-4',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which MRI sequence is particularly sensitive for detecting microhemorrhages in diffuse axonal injury?',
+    options: ['FLAIR', 'STIR', 'SWI', 'DWI'],
+    correctIndex: 2,
+    explanation: 'Susceptibility Weighted Imaging (SWI) is highly sensitive to susceptibility effects produced by blood products and is useful for detecting microhemorrhages in diffuse axonal injury.',
+    pearl: 'Diffuse axonal injury – SWI is an important MRI sequence.'
+  },
+  {
+    id: 'mcq-rad-3-5',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'An MRI brain shows a hyperintense lesion on DWI and a corresponding hypointense lesion on ADC. What does this indicate?',
+    options: ['T2 shine-through', 'True diffusion restriction', 'Increased CSF flow', 'Fat suppression'],
+    correctIndex: 1,
+    explanation: 'True diffusion restriction produces high signal on DWI and low signal on the ADC map. This is classically seen in acute ischemic stroke.',
+    pearl: 'DWI bright + ADC dark = True diffusion restriction.'
+  },
+  {
+    id: 'mcq-rad-3-6',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which MRI sequence is particularly useful for early detection of acute ischemic infarction?',
+    options: ['T1-weighted imaging', 'DWI', 'STIR', 'DTI'],
+    correctIndex: 1,
+    explanation: 'Diffusion Weighted Imaging detects restricted water molecule movement and can demonstrate acute ischemic infarction early.',
+    pearl: 'Acute ischemic stroke – DWI is highly sensitive.'
+  },
+  {
+    id: 'mcq-rad-3-7',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which MRI technique is used to visualize and assess the orientation of white matter fibre tracts in the brain?',
+    options: ['SWI', 'FLAIR', 'DTI', 'STIR'],
+    correctIndex: 2,
+    explanation: 'Diffusion Tensor Imaging (DTI) evaluates the directionality of water diffusion and helps visualize white matter fibre tracts.',
+    pearl: 'DTI = White matter tract imaging.'
+  },
+  {
+    id: 'mcq-rad-3-8',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which of the following is the preferred imaging modality for evaluating suspected ligament and cartilage injuries?',
+    options: ['Plain X-ray', 'CT scan', 'MRI', 'PET scan'],
+    correctIndex: 2,
+    explanation: 'MRI provides excellent soft tissue contrast and is preferred for evaluating ligaments, cartilage and other soft tissue structures.',
+    pearl: 'Ligaments + cartilage + soft tissues = MRI.'
+  },
+  {
+    id: 'mcq-rad-3-9',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'A patient presents with suspected sacroiliitis. Which MRI sequence is particularly useful for detecting associated bone marrow edema?',
+    options: ['T1-weighted imaging', 'STIR', 'SWI', 'DTI'],
+    correctIndex: 1,
+    explanation: 'STIR suppresses fat signal and highlights bone marrow edema, making it useful in detecting active inflammatory changes associated with sacroiliitis.',
+    pearl: 'Sacroiliitis with bone marrow edema – STIR.'
+  },
+  {
+    id: 'mcq-rad-3-10',
+    videoId: 'vid-rad-3',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'MRI – T1, T2, FLAIR, STIR, SWI, DWI, ADC & DTI',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which of the following MRI sequences is based on gradient echo imaging and is particularly sensitive to magnetic susceptibility effects?',
+    options: ['SWI', 'STIR', 'FLAIR', 'T1 spin echo'],
+    correctIndex: 0,
+    explanation: 'SWI is a gradient-echo-based MRI technique that exploits susceptibility differences and is sensitive to blood products and microbleeds.',
+    pearl: 'SWI = Susceptibility + gradient echo.'
+  },
+
+
+  // =====================================================
   // MUST-KNOW 4 – ULTRASOUND / DOPPLER USG
   // VIDEO ID: vid-rad-4
-  // ==========================================
+  // =====================================================
 
   {
     id: 'mcq-rad-4-1',
@@ -392,7 +804,8 @@ export const SAMPLE_MCQS = [
     correctIndex: 2,
     explanation: 'Compression venous ultrasonography with Doppler assessment is the first-line imaging investigation for suspected lower-limb DVT.',
     pearl: 'Suspected DVT → Compression venous Doppler USG.'
-  },
+  }
+
 ];
 
 // ED PODS 3-7-21 Programme stage definitions
