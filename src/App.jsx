@@ -1353,6 +1353,26 @@ useEffect(() => {
             </button>
           ))}
         </div>
+        
+        {/* Topic Filter */}
+{mcqSubject !== 'All' && (
+  <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+    {mcqTopics.map((topic) => (
+      <button
+        key={topic}
+        type="button"
+        onClick={() => setMcqTopic(topic)}
+        className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+          mcqTopic === topic
+            ? 'bg-emerald-500 text-slate-950'
+            : 'bg-[#0F1E36] text-slate-300 border border-[#1E3354]'
+        }`}
+      >
+        {topic}
+      </button>
+    ))}
+  </div>
+)}
 
         {/* Jump Palette */}
         {showMcqPalette && (
