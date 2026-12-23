@@ -207,7 +207,7 @@ export const SAMPLE_FLASHCARDS = [
   },
 ];
 
-export const MCQS = [
+export const SAMPLE_MCQS = [
 
   // =====================================================
   // MUST KNOW 1 – RADIOLOGY BASICS
