@@ -163,6 +163,7 @@ pearls: [
 export const SAMPLE_FLASHCARDS = [ 
   {
     id: 'fc-rad-img-1',
+    videoId: 'vid-rad-1',
     subject: 'Radiodiagnosis (Radiology)',
     topic: 'RADIOLOGY BASICS',
     exam: 'NEET PG',
@@ -174,6 +175,7 @@ export const SAMPLE_FLASHCARDS = [
   },
   {
     id: 'fc-rad-img-2',
+    videoId: 'vid-rad-2',
     subject: 'Radiodiagnosis (Radiology)',
     topic: 'CT BASICS',
     exam: 'NEET PG',
@@ -185,6 +187,7 @@ export const SAMPLE_FLASHCARDS = [
   },
   {
     id: 'fc-rad-img-3',
+    videoId: 'vid-rad-3',
     subject: 'Radiodiagnosis (Radiology)',
     topic: 'MRI BASICS', 
     exam: 'NEET PG',
@@ -196,6 +199,7 @@ export const SAMPLE_FLASHCARDS = [
   },
     {
     id: 'fc-rad-img-4',
+    videoId: 'vid-rad-4',
     subject: 'Radiodiagnosis (Radiology)',
     topic: 'USG BASICS', 
     exam: 'NEET PG',
