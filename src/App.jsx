@@ -335,15 +335,31 @@ const [showMcqPalette, setShowMcqPalette] = useState(false);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeTab, orderedFlashcards.length]);
 
-  const filteredMcqs = useMemo(() => {
-    return SAMPLE_MCQS.filter((q) => mcqSubject === 'All' || q.subject === mcqSubject);
-  }, [mcqSubject]);
+  const mcqTopics = useMemo(() => {
+  const pool =
+    mcqSubject === 'All'
+      ? SAMPLE_MCQS
+      : SAMPLE_MCQS.filter((q) => q.subject === mcqSubject);
+  return ['All', ...Array.from(new Set(pool.map((q) => q.topic).filter(Boolean)))];
+}, [mcqSubject]);
 
-  const currentMcq = filteredMcqs[mcqIndex] || filteredMcqs[0];
+const filteredMcqs = useMemo(() => {
+  return SAMPLE_MCQS.filter((q) => {
+    const matchSubject = mcqSubject === 'All' || q.subject === mcqSubject;
+    const matchTopic = mcqTopic === 'All' || q.topic === mcqTopic;
+    return matchSubject && matchTopic;
+  });
+}, [mcqSubject, mcqTopic]);
 
-  useEffect(() => {
-    setMcqIndex(0);
-  }, [mcqSubject]);
+const currentMcq = filteredMcqs[mcqIndex] || filteredMcqs[0];
+
+useEffect(() => {
+  setMcqTopic('All');
+}, [mcqSubject]);
+
+useEffect(() => {
+  setMcqIndex(0);
+}, [mcqSubject, mcqTopic]);
 
   const filteredRevisions = useMemo(() => {
     if (revFilter === 'pending') return pendingRevisions;
