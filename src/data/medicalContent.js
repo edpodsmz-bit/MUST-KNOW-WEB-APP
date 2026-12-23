@@ -927,243 +927,359 @@ export const LESSONS = [
     ]
   },
   {
-    "video": {
-      "id": "vid-rad-5",
-      "title": "Must-Know 5 APPROACH TO FOREIGN BODY",
-      "subject": "Radiodiagnosis (Radiology)",
-      "topic": "Foreign Body – X-Ray Signs & Management",
-      "exam": "NEET PG",
-      "duration": "02:00",
-      "uploadedAt": "Today",
-      "isRecent": true,
-      "mustKnow": true,
-      "instructor": "ED PODS Faculty",
-      "accentFrom": "#0891b2",
-      "accentTo": "#0f172a",
-      "embedUrl": "https://www.instagram.com/edpods__/reel/DhR7U1rhh5l/",
-      "summary": "High-yield revision of the radiological approach to foreign bodies, including oesophageal and tracheal foreign bodies, button battery identification, double-density sign, bevelled margin, liquefactive necrosis and stomach foreign body management.",
-      "timestamps": [
-        {
-          "time": "00:00",
-          "label": "Introduction – Approach to Foreign Body"
-        },
-        {
-          "time": "00:06",
-          "label": "Oesophageal Foreign Body"
-        },
-        {
-          "time": "00:23",
-          "label": "Tracheal Foreign Body"
-        },
-        {
-          "time": "00:40",
-          "label": "Button Battery – Double-Density Sign"
-        },
-        {
-          "time": "00:48",
-          "label": "Button Battery – Bevelled Margin"
-        },
-        {
-          "time": "00:53",
-          "label": "Button Battery – Immediate Removal"
-        },
-        {
-          "time": "01:00",
-          "label": "Alkali – Liquefactive Necrosis"
-        },
-        {
-          "time": "01:06",
-          "label": "Stomach Foreign Body"
-        },
-        {
-          "time": "01:17",
-          "label": "Four-Point Recap"
-        },
-        {
-          "time": "01:23",
-          "label": "Quick Memory Check"
-        },
-        {
-          "time": "01:36",
-          "label": "Active Recall Worksheet"
-        }
+    video: {
+      id: 'vid-rad-5',
+      title: 'MUST-KNOW 5 CONTRAST MEDIA',
+      subject: 'Radiodiagnosis (Radiology)',
+      topic: 'Contrast Media – Overview, Classification & Polytrauma CT',
+      exam: 'NEET PG',
+      duration: '02:00',
+      uploadedAt: 'Today',
+      isRecent: true,
+      mustKnow: true,
+      instructor: 'ED PODS Faculty',
+      accentFrom: '#0891b2',
+      accentTo: '#0f172a',
+      embedUrl: 'https://www.instagram.com/reel/...',
+      summary:
+        'Rapid revision of iodinated contrast, gadolinium, SonoVue and barium sulfate, classification of ionic and non-ionic iodinated contrast media, I:P ratios, osmolality, important exam pearls and polytrauma whole-body CT protocol.',
+      timestamps: [
+        { time: '00:00', label: 'Contrast Media Overview' },
+        { time: '00:25', label: 'Classification of Iodinated Contrast' },
+        { time: '00:42', label: 'Ionic Contrast Media' },
+        { time: '00:57', label: 'Non-Ionic Contrast Media' },
+        { time: '01:13', label: 'Polytrauma Whole Body CT' },
+        { time: '01:25', label: 'Quick Memory Check' },
       ],
-      "pearls": [
-        "Oesophageal foreign body – Upper GI endoscopy.",
-        "Tracheal foreign body – Rigid bronchoscopy.",
-        "Button battery – Double-density sign.",
-        "Double-density sign is also called the double rim or halo sign.",
-        "Button battery – Bevelled margin.",
-        "Button battery – Remove immediately.",
-        "Alkali causes liquefactive necrosis.",
-        "Stomach foreign body – Wait and watch (as presented in this lesson)."
-      ]
+      pearls: [
+        'Iodinated contrast is used in X-ray and CT.',
+        'Gadolinium is associated with Nephrogenic Systemic Fibrosis in severe CKD.',
+        'SonoVue contains SF6 micro-bubbles and is safe in renal failure.',
+        'Barium sulfate is contraindicated in perforation and obstruction.',
+        'Ionic contrast agents generally end in -ate.',
+        'Non-ionic contrast agents generally end in -ol.',
+        'Ionic monomer: I:P ratio 3:2; HOCM.',
+        'Ionic dimer: Ioxaglate; I:P ratio 6:2; LOCM.',
+        'Non-ionic monomer: I:P ratio 3:1; LOCM.',
+        'Non-ionic dimer: Iodixanol; I:P ratio 6:1; iso-osmolar.',
+        'Iohexol is commonly used in CT scans.',
+        'Polytrauma whole-body CT: NCCT head and C-spine; CECT chest and abdomen.',
+      ],
     },
-    "flashcards": [
+
+    flashcards: [
       {
-        "id": "fc-rad-img-5",
-        "exam": "NEET PG",
-        "frontImage": "./cards/RAD-5-F.png",
-        "backImage": "./cards/RAD-5-B.png",
-        "question": "Recall the radiological approach to foreign bodies: oesophagus, trachea, button battery and stomach.",
-        "answer": "Oesophagus – Upper GI endoscopy.\nTrachea – Rigid bronchoscopy.\nButton battery – Double-density sign, bevelled margin, remove immediately.\nInjury – Alkali causes liquefactive necrosis.\nStomach – Wait and watch.",
-        "pearl": "Remember the button battery: Double-density sign + Bevelled margin + Immediate removal."
-      }
+        id: 'fc-rad-img-5',
+        exam: 'NEET PG',
+        frontImage: './cards/RAD-5-F.png',
+        backImage: './cards/RAD-5-B.png',
+        question:
+          'Classify iodinated contrast media based on ionic nature, molecular structure, osmolality and I:P ratio.',
+        answer:
+          'IONIC:\nMonomer – HOCM, I:P 3:2.\nDimer – Ioxaglate, LOCM, I:P 6:2.\n\nNON-IONIC:\nMonomer – LOCM, I:P 3:1.\nDimer – Iodixanol, iso-osmolar, I:P 6:1.',
+        pearl:
+          'Ioxaglate = Ionic dimer. Iodixanol = Non-ionic dimer.',
+      },
     ],
-    "mcqs": [
+
+    mcqs: [
       {
-        "id": "mcq-rad-5-1",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "A child presents with an oesophageal foreign body. Which procedure is highlighted for its management?",
-        "options": [
-          "Upper GI endoscopy",
-          "Rigid bronchoscopy",
-          "Wait and watch",
-          "Double-density imaging"
-        ],
-        "correctIndex": 0,
-        "explanation": "Upper GI endoscopy is the key procedure associated with an oesophageal foreign body.",
-        "pearl": "Oesophagus → Upper GI endoscopy."
+        id: 'mcq-rad-5-1',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which of the following iodinated contrast agents is an ionic monomer?',
+        options: ['Iohexol', 'Iopamidol', 'Diatrizoate', 'Iodixanol'],
+        correctIndex: 2,
+        explanation:
+          'Diatrizoate is an ionic monomeric contrast agent. Ionic monomers have high osmolality and an I:P ratio of 3:2.',
+        pearl: 'Diatrizoate (Gastro-Graffin) = Ionic monomer = HOCM.',
       },
+
       {
-        "id": "mcq-rad-5-2",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "Which procedure is used for removal of a tracheal foreign body?",
-        "options": [
-          "Upper GI endoscopy",
-          "Rigid bronchoscopy",
-          "Wait and watch",
-          "Liquefactive necrosis"
-        ],
-        "correctIndex": 1,
-        "explanation": "Rigid bronchoscopy is the removal procedure highlighted for tracheal foreign bodies.",
-        "pearl": "Trachea → Rigid bronchoscopy."
+        id: 'mcq-rad-5-2',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which of the following is the ionic dimeric iodinated contrast agent?',
+        options: ['Ioxaglate', 'Iodixanol', 'Iohexol', 'Iopromide'],
+        correctIndex: 0,
+        explanation:
+          'Ioxaglate is the ionic dimeric contrast agent. It has low osmolality and an I:P ratio of 6:2.',
+        pearl: 'Ioxaglate = Ionic dimer.',
       },
+
       {
-        "id": "mcq-rad-5-3",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "Which radiological sign is associated with a button battery on an AP X-ray?",
-        "options": [
-          "Double-density sign",
-          "Single-density sign",
-          "Air-fluid level",
-          "Bevelled shadow sign"
-        ],
-        "correctIndex": 0,
-        "explanation": "A button battery produces the characteristic double-density sign on an AP X-ray.",
-        "pearl": "Button battery → Double-density sign."
+        id: 'mcq-rad-5-3',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which contrast agent is a non-ionic dimer with iso-osmolar properties?',
+        options: ['Ioxaglate', 'Iodixanol', 'Diatrizoate', 'Ioversol'],
+        correctIndex: 1,
+        explanation:
+          'Iodixanol is a non-ionic dimeric contrast agent. It is iso-osmolar and has an I:P ratio of 6:1.',
+        pearl: 'Iodixanol = Non-ionic dimer = Iso-osmolar.',
       },
+
       {
-        "id": "mcq-rad-5-4",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "The double-density sign seen with a button battery is also known as which of the following?",
-        "options": [
-          "Air bronchogram sign",
-          "Double rim / halo sign",
-          "Silhouette sign",
-          "Deep sulcus sign"
-        ],
-        "correctIndex": 1,
-        "explanation": "The double-density sign is also called the double rim or halo sign.",
-        "pearl": "Double-density sign = Double rim sign = Halo sign."
+        id: 'mcq-rad-5-4',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'What is the iodine-to-particle ratio of ionic monomeric contrast media?',
+        options: ['3:1', '6:1', '3:2', '6:2'],
+        correctIndex: 2,
+        explanation:
+          'Ionic monomeric contrast agents have an I:P ratio of 3:2 and are classified as high-osmolality contrast media.',
+        pearl: 'Ionic monomer = 3:2; Ionic dimer = 6:2.',
       },
+
       {
-        "id": "mcq-rad-5-5",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "Which margin is characteristic of a button battery in the supplied radiological description?",
-        "options": [
-          "Smooth margin",
-          "Irregular margin",
-          "Bevelled margin",
-          "Spiculated margin"
-        ],
-        "correctIndex": 2,
-        "explanation": "A button battery is associated with a bevelled margin.",
-        "pearl": "Button battery → Bevelled margin."
+        id: 'mcq-rad-5-5',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which of the following is a non-ionic monomeric contrast agent?',
+        options: ['Ioxaglate', 'Diatrizoate', 'Iohexol', 'Iodixanol'],
+        correctIndex: 2,
+        explanation:
+          'Iohexol is a non-ionic monomeric iodinated contrast agent with low osmolality and an I:P ratio of 3:1.',
+        pearl: 'Iohexol is commonly used in CT scans.',
       },
+
       {
-        "id": "mcq-rad-5-6",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "What is the key management principle for a button battery foreign body?",
-        "options": [
-          "Wait and watch",
-          "Remove immediately",
-          "Observe without intervention",
-          "Perform rigid bronchoscopy in every case"
+        id: 'mcq-rad-5-6',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Gadolinium-based MRI contrast agents are associated with which important complication in severe CKD?',
+        options: [
+          'Contrast-induced encephalopathy',
+          'Nephrogenic Systemic Fibrosis',
+          'Acute pancreatitis',
+          'Pulmonary fibrosis',
         ],
-        "correctIndex": 1,
-        "explanation": "The key management point highlighted for a button battery is immediate removal.",
-        "pearl": "Button battery → Remove immediately."
+        correctIndex: 1,
+        explanation:
+          'Gadolinium-based contrast agents are associated with Nephrogenic Systemic Fibrosis, particularly in patients with severe renal impairment.',
+        pearl: 'Gadolinium + severe CKD = Nephrogenic Systemic Fibrosis risk.',
       },
+
       {
-        "id": "mcq-rad-5-7",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "Alkali injury caused by a button battery results in which type of necrosis?",
-        "options": [
-          "Coagulative necrosis",
-          "Caseous necrosis",
-          "Liquefactive necrosis",
-          "Fat necrosis"
+        id: 'mcq-rad-5-7',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which of the following statements regarding SonoVue is correct?',
+        options: [
+          'It is a gadolinium-based MRI contrast agent.',
+          'It contains SF6 micro-bubbles.',
+          'It is contraindicated in all patients with renal failure.',
+          'It is administered orally.',
         ],
-        "correctIndex": 2,
-        "explanation": "Alkali causes liquefactive necrosis.",
-        "pearl": "Alkali → Liquefactive necrosis."
+        correctIndex: 1,
+        explanation:
+          'SonoVue is an ultrasound contrast agent containing sulfur hexafluoride (SF6) micro-bubbles.',
+        pearl: 'SonoVue = SF6 micro-bubbles = Ultrasound contrast.',
       },
+
       {
-        "id": "mcq-rad-5-8",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "Which management approach is highlighted for a stomach foreign body in this lesson?",
-        "options": [
-          "Rigid bronchoscopy",
-          "Upper GI endoscopy",
-          "Immediate removal in every case",
-          "Wait and watch"
-        ],
-        "correctIndex": 3,
-        "explanation": "The stomach foreign body management point presented in this lesson is wait and watch.",
-        "pearl": "Stomach foreign body → Wait and watch."
+        id: 'mcq-rad-5-8',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which contrast medium is contraindicated in suspected gastrointestinal perforation?',
+        options: ['Gadolinium', 'SonoVue', 'Barium sulfate', 'Iodixanol'],
+        correctIndex: 2,
+        explanation:
+          'Barium sulfate is contraindicated in suspected gastrointestinal perforation because leakage into the peritoneal cavity can cause serious complications.',
+        pearl: 'Suspected GI perforation → Avoid barium sulfate.',
       },
+
       {
-        "id": "mcq-rad-5-9",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "A button battery is identified on an AP X-ray. Which combination of radiological findings is characteristic?",
-        "options": [
-          "Single rim and smooth margin",
-          "Double-density sign and bevelled margin",
-          "Air-fluid level and irregular margin",
-          "Double rim and spiculated margin"
-        ],
-        "correctIndex": 1,
-        "explanation": "The characteristic findings highlighted are the double-density sign and bevelled margin.",
-        "pearl": "Remember both button battery X-ray clues: Double-density sign + Bevelled margin."
+        id: 'mcq-rad-5-9',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which iodinated contrast agent is commonly used in CT scans?',
+        options: ['Ioxaglate', 'Iohexol', 'Iodixanol', 'Diatrizoate'],
+        correctIndex: 1,
+        explanation:
+          'Iohexol is a commonly used non-ionic, low-osmolality iodinated contrast agent in CT imaging.',
+        pearl: 'Iohexol = Commonly used CT contrast agent.',
       },
+
       {
-        "id": "mcq-rad-5-10",
-        "exam": "NEET PG",
-        "difficulty": "High-Yield",
-        "question": "Which of the following correctly matches the foreign body location with its corresponding approach?",
-        "options": [
-          "Oesophagus – Rigid bronchoscopy",
-          "Trachea – Upper GI endoscopy",
-          "Oesophagus – Upper GI endoscopy",
-          "Stomach – Rigid bronchoscopy"
+        id: 'mcq-rad-5-10',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'In a polytrauma patient undergoing whole-body CT, which combination is correct?',
+        options: [
+          'NCCT chest and abdomen; CECT head and C-spine',
+          'NCCT head and C-spine; CECT chest and abdomen',
+          'NCCT head and abdomen; CECT C-spine and chest',
+          'NCCT chest only; CECT head and abdomen',
         ],
-        "correctIndex": 2,
-        "explanation": "Oesophageal foreign body is associated with upper GI endoscopy, whereas tracheal foreign body is associated with rigid bronchoscopy.",
-        "pearl": "Oesophagus → Upper GI endoscopy; Trachea → Rigid bronchoscopy."
+        correctIndex: 1,
+        explanation:
+          'The described polytrauma whole-body CT protocol includes NCCT of the head and C-spine, followed by CECT of the chest and abdomen.',
+        pearl: 'Polytrauma CT: NCCT Head + C-spine; CECT Chest + Abdomen.',
       }
     ]
-  }
-];
+  },
+  
+  {
+    video: {
+      id: 'vid-rad-6',
+      title: 'Must-Know 6 APPROACH TO FOREIGN BODY',
+      subject: 'Radiodiagnosis (Radiology)',
+      topic: 'Foreign Body – X-Ray Signs & Management',
+      exam: 'NEET PG',
+      duration: '02:00',
+      uploadedAt: 'Today',
+      isRecent: true,
+      mustKnow: true,
+      instructor: 'ED PODS Faculty',
+      accentFrom: '#0891b2',
+      accentTo: '#0f172a',
+      embedUrl: 'https://www.instagram.com/reel/...',
+      summary:
+        'High-yield revision of the radiological approach to foreign bodies, including oesophageal and tracheal foreign bodies, button battery identification, double-density sign, bevelled margin, liquefactive necrosis and stomach foreign body management.',
+      timestamps: [
+        { time: '00:00', label: 'Introduction – Approach to Foreign Body' },
+        { time: '00:06', label: 'Oesophageal Foreign Body' },
+        { time: '00:23', label: 'Tracheal Foreign Body' },
+        { time: '00:40', label: 'Button Battery – Double-Density Sign' },
+        { time: '00:48', label: 'Button Battery – Bevelled Margin' },
+        { time: '00:53', label: 'Button Battery – Immediate Removal' },
+        { time: '01:00', label: 'Alkali – Liquefactive Necrosis' },
+        { time: '01:06', label: 'Stomach Foreign Body' },
+        { time: '01:17', label: 'Four-Point Recap' },
+        { time: '01:23', label: 'Quick Memory Check' },
+        { time: '01:36', label: 'Active Recall Worksheet' },
+      ],
+      pearls: [
+        'Oesophageal foreign body – Upper GI endoscopy.',
+        'Tracheal foreign body – Rigid bronchoscopy.',
+        'Button battery – Double-density sign.',
+        'Double-density sign is also called the double rim or halo sign.',
+        'Button battery – Bevelled margin.',
+        'Button battery – Remove immediately.',
+        'Alkali causes liquefactive necrosis.',
+        'Stomach foreign body – Wait and watch (as presented in this lesson).',
+      ],
+    },
+
+    flashcards: [
+      {
+        id: 'fc-rad-img-6',
+        exam: 'NEET PG',
+        frontImage: './cards/RAD-6-F.png',
+        backImage: './cards/RAD-6-B.png',
+        question:
+          'Recall the radiological approach to foreign bodies: oesophagus, trachea, button battery and stomach.',
+        answer:
+          'Oesophagus – Upper GI endoscopy.\nTrachea – Rigid bronchoscopy.\nButton battery – Double-density sign, bevelled margin, remove immediately.\nInjury – Alkali causes liquefactive necrosis.\nStomach – Wait and watch.',
+        pearl:
+          'Remember the button battery: Double-density sign + Bevelled margin + Immediate removal.',
+      },
+    ],
+
+    mcqs: [
+      {
+        id: 'mcq-rad-6-1',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'A child presents with an oesophageal foreign body. Which procedure is highlighted for its management?',
+        options: ['Upper GI endoscopy', 'Rigid bronchoscopy', 'Wait and watch', 'Double-density imaging'],
+        correctIndex: 0,
+        explanation: 'Upper GI endoscopy is the key procedure associated with an oesophageal foreign body.',
+        pearl: 'Oesophagus → Upper GI endoscopy.',
+      },
+      {
+        id: 'mcq-rad-6-2',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which procedure is used for removal of a tracheal foreign body?',
+        options: ['Upper GI endoscopy', 'Rigid bronchoscopy', 'Wait and watch', 'Liquefactive necrosis'],
+        correctIndex: 1,
+        explanation: 'Rigid bronchoscopy is the removal procedure highlighted for tracheal foreign bodies.',
+        pearl: 'Trachea → Rigid bronchoscopy.',
+      },
+      {
+        id: 'mcq-rad-6-3',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which radiological sign is associated with a button battery on an AP X-ray?',
+        options: ['Double-density sign', 'Single-density sign', 'Air-fluid level', 'Bevelled shadow sign'],
+        correctIndex: 0,
+        explanation: 'A button battery produces the characteristic double-density sign on an AP X-ray.',
+        pearl: 'Button battery → Double-density sign.',
+      },
+      {
+        id: 'mcq-rad-6-4',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'The double-density sign seen with a button battery is also known as which of the following?',
+        options: ['Air bronchogram sign', 'Double rim / halo sign', 'Silhouette sign', 'Deep sulcus sign'],
+        correctIndex: 1,
+        explanation: 'The double-density sign is also called the double rim or halo sign.',
+        pearl: 'Double-density sign = Double rim sign = Halo sign.',
+      },
+      {
+        id: 'mcq-rad-6-5',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which margin is characteristic of a button battery in the supplied radiological description?',
+        options: ['Smooth margin', 'Irregular margin', 'Bevelled margin', 'Spiculated margin'],
+        correctIndex: 2,
+        explanation: 'A button battery is associated with a bevelled margin.',
+        pearl: 'Button battery → Bevelled margin.',
+      },
+      {
+        id: 'mcq-rad-6-6',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'What is the key management principle for a button battery foreign body?',
+        options: ['Wait and watch', 'Remove immediately', 'Observe without intervention', 'Perform rigid bronchoscopy in every case'],
+        correctIndex: 1,
+        explanation: 'The key management point highlighted for a button battery is immediate removal.',
+        pearl: 'Button battery → Remove immediately.',
+      },
+      {
+        id: 'mcq-rad-6-7',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Alkali injury caused by a button battery results in which type of necrosis?',
+        options: ['Coagulative necrosis', 'Caseous necrosis', 'Liquefactive necrosis', 'Fat necrosis'],
+        correctIndex: 2,
+        explanation: 'Alkali causes liquefactive necrosis.',
+        pearl: 'Alkali → Liquefactive necrosis.',
+      },
+      {
+        id: 'mcq-rad-6-8',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which management approach is highlighted for a stomach foreign body in this lesson?',
+        options: ['Rigid bronchoscopy', 'Upper GI endoscopy', 'Immediate removal in every case', 'Wait and watch'],
+        correctIndex: 3,
+        explanation: 'The stomach foreign body management point presented in this lesson is wait and watch.',
+        pearl: 'Stomach foreign body → Wait and watch.',
+      },
+      {
+        id: 'mcq-rad-6-9',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'A button battery is identified on an AP X-ray. Which combination of radiological findings is characteristic?',
+        options: ['Single rim and smooth margin', 'Double-density sign and bevelled margin', 'Air-fluid level and irregular margin', 'Double rim and spiculated margin'],
+        correctIndex: 1,
+        explanation: 'The characteristic findings highlighted are the double-density sign and bevelled margin.',
+        pearl: 'Double-density sign + Bevelled margin.',
+      },
+      {
+        id: 'mcq-rad-6-10',
+        exam: 'NEET PG',
+        difficulty: 'High-Yield',
+        question: 'Which of the following correctly matches the foreign body location with its corresponding approach?',
+        options: ['Oesophagus – Rigid bronchoscopy', 'Trachea – Upper GI endoscopy', 'Oesophagus – Upper GI endoscopy', 'Stomach – Rigid bronchoscopy'],
+        correctIndex: 2,
+        explanation: 'Oesophageal foreign body is associated with upper GI endoscopy, whereas tracheal foreign body is associated with rigid bronchoscopy.',
+        pearl: 'Oesophagus → Upper GI endoscopy; Trachea → Rigid bronchoscopy.',
+      }
+    ]
+ ];
 
 // Auto-generated exports (no need to edit below when adding a new lesson)
 export const SAMPLE_VIDEOS = LESSONS.map((lesson) => lesson.video);
