@@ -117,7 +117,16 @@ export function VideoThumbnail({ video, completed, onClick, compact = false }) {
             strokeWidth="2"
           />
         </svg>
-
+{video.thumbnail && (
+  <>
+    <img
+      src={video.thumbnail}
+      alt={video.title}
+      className="absolute inset-0 w-full h-full object-cover"
+    />
+    <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/85 via-[#0A1628]/35 to-[#0A1628]/25" />
+  </>
+)}
         <div className="relative z-10 w-12 h-12 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center group-hover:scale-110 group-hover:bg-cyan-500/80 transition-all">
           <Play className="w-5 h-5 text-white fill-white ml-0.5" />
         </div>
