@@ -10,6 +10,8 @@ import {
   Repeat,
   Volume2,
   Sparkles,
+  Layers,
+  CheckSquare,
 } from 'lucide-react';
 
 export function ProgressRing({ percentage, size = 84, strokeWidth = 8, label }) {
@@ -159,7 +161,18 @@ export function VideoThumbnail({ video, completed, onClick, compact = false }) {
  * VIDEO PLAYER MODAL
  * Embedded iframe (when embedUrl is set) + Interactive Pod Companion Player
  * ============================================================================ */
-export function VideoPlayerModal({ video, isCompleted, onClose, onToggleComplete, onAddToRevision, inRevision }) {
+export function VideoPlayerModal({
+  video,
+  isCompleted,
+  onClose,
+  onToggleComplete,
+  onAddToRevision,
+  inRevision,
+  hasFlashcard,
+  mcqCount = 0,
+  onOpenFlashcard,
+  onOpenMcqs,
+}) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeTimestamp, setActiveTimestamp] = useState(0);
   const [simSeconds, setSimSeconds] = useState(0);
@@ -344,6 +357,37 @@ export function VideoPlayerModal({ video, isCompleted, onClose, onToggleComplete
               >
                 <Repeat className="w-4 h-4" />
                 {inRevision ? 'In 3–7–21 Programme' : 'Add to 3–7–21 Revision'}
+              </button>
+            </div>
+
+            {/* Linked Flashcard & MCQ Actions */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => onOpenFlashcard && onOpenFlashcard(video)}
+                disabled={!hasFlashcard}
+                className={`w-full py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all border ${
+                  hasFlashcard
+                    ? 'bg-[#0F1E36] hover:border-cyan-400/60 text-cyan-300 border-cyan-500/35 active:scale-[0.98]'
+                    : 'bg-slate-800/50 text-slate-500 border-slate-700 cursor-not-allowed'
+                }`}
+              >
+                <Layers className="w-4 h-4" />
+                {hasFlashcard ? 'Open Flashcard' : 'Flashcard Coming Soon'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenMcqs && onOpenMcqs(video)}
+                disabled={mcqCount === 0}
+                className={`w-full py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all border ${
+                  mcqCount > 0
+                    ? 'bg-[#0F1E36] hover:border-emerald-400/60 text-emerald-300 border-emerald-500/35 active:scale-[0.98]'
+                    : 'bg-slate-800/50 text-slate-500 border-slate-700 cursor-not-allowed'
+                }`}
+              >
+                <CheckSquare className="w-4 h-4" />
+                {mcqCount > 0 ? `Practice MCQs (${mcqCount})` : 'MCQs Coming Soon'}
               </button>
             </div>
 
