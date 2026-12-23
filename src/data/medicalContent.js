@@ -971,8 +971,8 @@ export const LESSONS = [
       {
         id: 'fc-rad-img-5',
         exam: 'NEET PG',
-        frontImage: './cards/RAD-5-F.png',
-        backImage: './cards/RAD-5-B.png',
+        frontImage: './cards/RAD-5-B.png',
+        backImage: './cards/RAD-5-F.png',
         question:
           'Classify iodinated contrast media based on ionic nature, molecular structure, osmolality and I:P ratio.',
         answer:
@@ -1166,8 +1166,8 @@ export const LESSONS = [
       {
         id: 'fc-rad-img-6',
         exam: 'NEET PG',
-        frontImage: './cards/RAD-6-F.png',
-        backImage: './cards/RAD-6-B.png',
+        frontImage: './cards/RAD-6-B.png',
+        backImage: './cards/RAD-6-F.png',
         question:
           'Recall the radiological approach to foreign bodies: oesophagus, trachea, button battery and stomach.',
         answer:
@@ -1279,6 +1279,7 @@ export const LESSONS = [
         pearl: 'Oesophagus → Upper GI endoscopy; Trachea → Rigid bronchoscopy.',
       }
     ]
+  }
  ];
 
 // Auto-generated exports (no need to edit below when adding a new lesson)
