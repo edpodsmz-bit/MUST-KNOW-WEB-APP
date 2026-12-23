@@ -1283,7 +1283,10 @@ export const LESSONS = [
  ];
 
 // Auto-generated exports (no need to edit below when adding a new lesson)
-export const SAMPLE_VIDEOS = LESSONS.map((lesson) => lesson.video);
+export const SAMPLE_VIDEOS = LESSONS.map((lesson) => ({
+  ...lesson.video,
+  thumbnail: lesson.video.thumbnail || lesson.flashcards?.[0]?.backImage || '',
+}));
 
 export const SAMPLE_FLASHCARDS = LESSONS.flatMap((lesson) =>
   (lesson.flashcards || []).map((card) => ({
