@@ -1742,21 +1742,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Content Guide Note */}
-      <section className="rounded-2xl bg-[#0F1E36] border border-[#1E3354] p-4">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 mb-1">
-          <Bookmark className="w-3.5 h-3.5" /> Easy Content Updates
-        </h3>
-        <p className="text-xs text-slate-300 leading-relaxed">
-          All sample videos, flashcards, MCQs, and 3–7–21 defaults are stored in{' '}
-          <code className="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">
-            src/data/medicalContent.js
-          </code>{' '}
-          in the GitHub Pages project. Add new objects there and redeploy — progress persists
-          automatically via browser <code className="text-cyan-300">localStorage</code> with zero
-          API keys exposed.
-        </p>
-      </section>
 
       {/* Cloud Account & Sign Out */}
       <section className="rounded-2xl bg-[#0F1E36] border border-[#1E3354] p-4 flex items-center justify-between gap-3">
