@@ -208,137 +208,190 @@ export const SAMPLE_FLASHCARDS = [
 ];
 
 export const SAMPLE_MCQS = [
+    // ==========================================
+  // MUST-KNOW 4 – ULTRASOUND / DOPPLER USG
+  // VIDEO ID: vid-rad-4
+  // ==========================================
+
   {
-    id: 'mcq-1',
-    subject: 'Medicine',
-    topic: 'Cardiology',
+    id: 'mcq-rad-4-1',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
     exam: 'NEET PG',
     difficulty: 'High-Yield',
-    question:
-      'A 58-year-old man presents with crushing substernal chest pain and diaphoresis for 45 minutes. ECG shows ST elevation in leads II, III, and aVF (III > II) and hypotension (BP 86/54 mmHg) with clear lung fields and elevated JVP. Which medication is contraindicated?',
+    question: 'A gallbladder calculus on ultrasonography typically produces which finding?',
     options: [
-      'Aspirin 300 mg chewed',
-      'Sublingual Nitroglycerin',
-      'IV Normal Saline bolus',
-      'Clopidogrel loading dose',
+      'Posterior acoustic enhancement',
+      'Posterior acoustic shadowing',
+      'Reverberation artefact only',
+      'Anechoic appearance without shadowing'
     ],
     correctIndex: 1,
-    explanation:
-      'Inferior STEMI with ST elevation III > II, hypotension, clear lungs, and raised JVP indicates Right Ventricular (RV) infarction. RV MI is preload-dependent, so nitrates (venodilators) precipitate severe shock and are strictly contraindicated.',
-    pearl: 'Always check right-sided lead V4R in inferior wall MI; treat hypotension with IV crystalloids.',
+    explanation: 'Gallstones typically appear echogenic and produce posterior acoustic shadowing.',
+    pearl: 'Stone → Posterior acoustic shadowing.'
   },
   {
-    id: 'mcq-2',
-    subject: 'Pathology',
-    topic: 'Hematology',
-    exam: 'INI-CET',
-    difficulty: 'Must Know',
-    question:
-      'A 28-year-old woman presents with gingival bleeding, ecchymoses, and prolonged PT/aPTT with low fibrinogen. Peripheral smear shows promyelocytes containing bundles of Auer rods. Which translocation is most likely present?',
-    options: ['t(9;22)', 't(8;14)', 't(15;17)', 't(14;18)'],
-    correctIndex: 2,
-    explanation:
-      'Bundles of Auer rods (faggot cells) with DIC strongly point to Acute Promyelocytic Leukemia (AML-M3), caused by t(15;17) fusing PML and RARA genes.',
-    pearl: 'Initiate ATRA immediately on suspicion to reduce fatal DIC bleeding risk.',
-  },
-  {
-    id: 'mcq-3',
-    subject: 'Pharmacology',
-    topic: 'ANS Drugs',
-    exam: 'FMGE',
-    difficulty: 'High-Yield',
-    question:
-      'A farmer presents with pinpoint pupils, profuse salivation, bronchorrhea, and fasciculations after pesticide exposure. After stabilizing the airway, which drug reverses muscarinic bronchorrhea first?',
-    options: ['Pralidoxime (2-PAM)', 'Atropine', 'Physostigmine', 'Neostigmine'],
-    correctIndex: 1,
-    explanation:
-      'Atropine is the immediate life-saving antidote for organophosphate poisoning because it competitively blocks muscarinic receptors and dries lethal bronchorrhea. Pralidoxime regenerates AChE (primarily reversing nicotinic effects like fasciculations).',
-    pearl: 'End-point of atropinization: clear chest (absence of bronchorrhea/rales), NOT pupil size.',
-  },
-  {
-    id: 'mcq-4',
-    subject: 'Surgery',
-    topic: 'Trauma',
+    id: 'mcq-rad-4-2',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
     exam: 'NEET PG',
-    difficulty: 'Must Know',
-    question:
-      'A 24-year-old biker arrives after a high-speed collision with BP 78/48 mmHg and pulse 132/min. Bedside FAST demonstrates free fluid in Morison pouch. What is the best next step?',
+    difficulty: 'High-Yield',
+    question: 'An anechoic lesion with posterior acoustic enhancement on USG most likely represents:',
     options: [
-      'Contrast-enhanced CT abdomen',
-      'Diagnostic peritoneal lavage (DPL)',
-      'Immediate exploratory laparotomy',
-      'Serial abdominal exams q4h',
+      'A calcified lesion',
+      'A fluid-filled structure',
+      'Air',
+      'A bone lesion'
+    ],
+    correctIndex: 1,
+    explanation: 'Fluid-filled structures allow sound waves to pass through with relatively little attenuation, producing posterior acoustic enhancement.',
+    pearl: 'Anechoic + posterior enhancement → Fluid / cyst.'
+  },
+  {
+    id: 'mcq-rad-4-3',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which combination correctly describes Triplex ultrasonography?',
+    options: [
+      'B-mode + Colour Doppler',
+      'B-mode + Spectral Doppler',
+      'B-mode + Colour Doppler + Spectral Doppler',
+      'Colour Doppler + CT angiography'
     ],
     correctIndex: 2,
-    explanation:
-      'Hemodynamic instability combined with a positive FAST exam is an absolute indication for immediate exploratory laparotomy to control intra-abdominal hemorrhage.',
-    pearl: 'Morison pouch (hepatorenal recess) is the most dependent space in the supine patient.',
+    explanation: 'Triplex USG combines B-mode imaging, Colour Doppler and Spectral Doppler.',
+    pearl: 'Duplex = B-mode + Colour Doppler. Triplex = B-mode + Colour + Spectral Doppler.'
   },
   {
-    id: 'mcq-5',
-    subject: 'OBG',
-    topic: 'High-Risk Obstetrics',
-    exam: 'FMGE',
+    id: 'mcq-rad-4-4',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
+    exam: 'NEET PG',
     difficulty: 'High-Yield',
-    question:
-      'A patient receiving intravenous MgSO4 for severe eclampsia develops absent patellar reflexes and respiratory rate of 10/min. What is the immediate treatment?',
+    question: 'In conventional Colour Doppler imaging, red colour generally indicates blood flow:',
     options: [
-      'IV Potassium Chloride',
-      'IV 10% Calcium Gluconate',
-      'IV Naloxone',
-      'Double the MgSO4 infusion',
+      'Away from the probe',
+      'Towards the probe',
+      'With high velocity only',
+      'With turbulent flow only'
     ],
     correctIndex: 1,
-    explanation:
-      'Absent deep tendon reflexes and bradypnea indicate severe magnesium toxicity. Immediately stop MgSO4 and administer 1 g (10 mL of 10%) IV calcium gluconate slowly over 3 minutes.',
-    pearl: 'Monitor 3 things during MgSO4 therapy: Urine output (≥30 mL/hr), Respiratory rate (≥16/min), and Patellar reflexes.',
+    explanation: 'In the conventional BART colour convention, red indicates flow towards the probe and blue indicates flow away from the probe. The colour map can be reversed.',
+    pearl: 'BART → Blue Away, Red Towards.'
   },
   {
-    id: 'mcq-6',
-    subject: 'Anatomy',
-    topic: 'Upper Limb',
+    id: 'mcq-rad-4-5',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
     exam: 'NEET PG',
-    difficulty: 'Standard',
-    question:
-      'A newborn delivered after shoulder dystocia keeps the right arm adducted, internally rotated, and pronated ("waiter’s tip"). Which spinal nerve roots are injured?',
-    options: ['C5–C6', 'C7–C8', 'C8–T1', 'C3–C4'],
+    difficulty: 'High-Yield',
+    question: 'A triphasic Doppler waveform is typically seen in:',
+    options: [
+      'Normal peripheral arteries',
+      'Normal peripheral veins',
+      'Deep vein thrombosis',
+      'Portal hypertension'
+    ],
     correctIndex: 0,
-    explanation:
-      'Erb-Duchenne palsy results from traction injury to the upper trunk (C5–C6) of the brachial plexus at Erb point, weakening abductors and external rotators (supraspinatus, infraspinatus, deltoid) and flexors (biceps, brachialis).',
-    pearl: 'Moro reflex is asymmetric (absent on the affected side) while grasp reflex remains intact.',
+    explanation: 'A triphasic waveform is the typical normal Doppler waveform of peripheral extremity arteries.',
+    pearl: 'Triphasic waveform → Normal peripheral arterial flow.'
   },
   {
-    id: 'mcq-7',
-    subject: 'Pediatrics',
-    topic: 'Neonatology',
-    exam: 'INI-CET',
-    difficulty: 'Must Know',
-    question:
-      'A term newborn remains limp with a heart rate of 52/min despite 30 seconds of effective positive pressure ventilation (chest rising well). What is the next action?',
+    id: 'mcq-rad-4-6',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'A patient is suspected to have deep vein thrombosis. Which Doppler finding supports the diagnosis?',
     options: [
-      'Continue PPV alone for 2 more minutes',
-      'Begin chest compressions with 3:1 ratio',
-      'Administer IV adenosine',
-      'Place in radiant warmer and observe',
+      'Completely compressible vein',
+      'Non-compressible vein',
+      'Normal venous flow',
+      'Triphasic arterial waveform'
     ],
     correctIndex: 1,
-    explanation:
-      'Per NRP guidelines, when HR remains < 60/min despite 30 seconds of effective PPV (ventilation corrective steps completed), initiate coordinated chest compressions (3:1 ratio with 100% O2) and prepare epinephrine if HR stays < 60/min.',
-    pearl: 'Use MRSOPA before escalating to confirm PPV is truly effective.',
+    explanation: 'A thrombus within a vein prevents normal compression. Venous non-compressibility is a key diagnostic finding in compression ultrasonography.',
+    pearl: 'DVT → Non-compressible vein.'
   },
   {
-    id: 'mcq-8',
-    subject: 'Medicine',
-    topic: 'Neurology',
+    id: 'mcq-rad-4-7',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
     exam: 'NEET PG',
-    difficulty: 'Standard',
-    question:
-      'A patient with chronic liver disease develops confusion, flapping tremor (asterixis), and elevated blood ammonia. Which agent lowers ammonia by trapping it as NH4+ in the gut?',
-    options: ['Ondansetron', 'Lactulose', 'Omeprazole', 'Loperamide'],
+    difficulty: 'High-Yield',
+    question: 'The Mickey Mouse sign on ultrasonography is associated with which anatomical region?',
+    options: [
+      'Porta hepatis',
+      'Saphenofemoral junction',
+      'Popliteal fossa',
+      'Carotid bifurcation'
+    ],
     correctIndex: 1,
-    explanation:
-      'Lactulose is fermented by colonic bacteria into acidic metabolites, lowering gut pH and converting absorbable ammonia (NH3) into non-absorbable ammonium (NH4+), which is excreted in stool.',
-    pearl: 'Titrate lactulose to achieve 2–3 soft bowel movements per day.',
+    explanation: 'The Mickey Mouse sign is seen at the saphenofemoral junction. The common femoral artery and common femoral vein form the two rounded structures, with the great saphenous vein forming the superficial component.',
+    pearl: 'Mickey Mouse sign → SFJ. Identify CFA, CFV and GSV.'
+  },
+  {
+    id: 'mcq-rad-4-8',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which investigation is commonly used as the initial non-invasive imaging modality for suspected peripheral arterial disease?',
+    options: [
+      'Digital subtraction angiography',
+      'CT angiography',
+      'USG Doppler',
+      'MRI angiography'
+    ],
+    correctIndex: 2,
+    explanation: 'Duplex USG Doppler is a commonly used non-invasive investigation for evaluating peripheral arterial disease.',
+    pearl: 'PAD → Duplex Doppler for initial non-invasive assessment.'
+  },
+  {
+    id: 'mcq-rad-4-9',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which ultrasound view is used to identify free intraperitoneal fluid in the hepatorenal recess?',
+    options: [
+      'Splenorenal view',
+      'Morrison’s pouch view',
+      'Suprapubic view',
+      'Subxiphoid cardiac view'
+    ],
+    correctIndex: 1,
+    explanation: 'Morrison’s pouch is the hepatorenal recess between the liver and right kidney. It is an important site to assess for free fluid during FAST examination.',
+    pearl: 'Morrison’s pouch → Hepatorenal recess → RUQ FAST view.'
+  },
+  {
+    id: 'mcq-rad-4-10',
+    videoId: 'vid-rad-4',
+    subject: 'Radiodiagnosis (Radiology)',
+    topic: 'Ultrasound / Doppler USG',
+    exam: 'NEET PG',
+    difficulty: 'High-Yield',
+    question: 'Which investigation is used as the first-line imaging modality for suspected lower-limb deep vein thrombosis?',
+    options: [
+      'CT venography',
+      'MR venography',
+      'Compression venous Doppler USG',
+      'Digital subtraction angiography'
+    ],
+    correctIndex: 2,
+    explanation: 'Compression venous ultrasonography with Doppler assessment is the first-line imaging investigation for suspected lower-limb DVT.',
+    pearl: 'Suspected DVT → Compression venous Doppler USG.'
   },
 ];
 
