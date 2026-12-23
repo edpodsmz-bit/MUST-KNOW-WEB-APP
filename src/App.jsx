@@ -147,10 +147,11 @@ export default function App() {
   const [newRevPearl, setNewRevPearl] = useState('');
   const [quickPearlItem, setQuickPearlItem] = useState(null);
 
-  // MCQ state
-  const [mcqSubject, setMcqSubject] = useState('All');
-  const [mcqIndex, setMcqIndex] = useState(0);
-  const [showMcqPalette, setShowMcqPalette] = useState(false);
+// MCQ state
+const [mcqSubject, setMcqSubject] = useState('All');
+const [mcqTopic, setMcqTopic] = useState('All');
+const [mcqIndex, setMcqIndex] = useState(0);
+const [showMcqPalette, setShowMcqPalette] = useState(false);
 
   // Profile state
   const [editingName, setEditingName] = useState(false);
