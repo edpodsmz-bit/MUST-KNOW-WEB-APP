@@ -1328,7 +1328,7 @@ export const LESSONS = [
         id: 'fc-rad-img-7',
         exam: 'NEET PG',
         frontImage: './cards/RAD-7-B.png',
-        backImage: './cards/RAD-7-F.png',
+        backImage: './cards/8175C923-D2CB-4419-9A81-41B9759CB436.png',
         question:
           'Identify the five barium studies and the characteristic radiological signs of important oesophageal disorders.',
         answer:
