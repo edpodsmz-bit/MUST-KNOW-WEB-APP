@@ -212,14 +212,20 @@ export default function App() {
   }, []);
 
   /* -------------------- Derived Metrics -------------------- */
-  const completedLessonsCount = state.completedVideos.length;
-  const totalLessonsCount = SAMPLE_VIDEOS.length;
-  const lessonPct = totalLessonsCount ? (completedLessonsCount / totalLessonsCount) * 100 : 0;
+  const completedLessonsCount = SAMPLE_VIDEOS.filter((v) =>
+  state.completedVideos.includes(v.id)
+).length;
+const totalLessonsCount = SAMPLE_VIDEOS.length;
+const lessonPct = totalLessonsCount ? (completedLessonsCount / totalLessonsCount) * 100 : 0;
 
-  const reviewedCardsCount = state.reviewedFlashcards.length;
-  const totalCardsCount = SAMPLE_FLASHCARDS.length;
+const reviewedCardsCount = SAMPLE_FLASHCARDS.filter((c) =>
+  state.reviewedFlashcards.includes(c.id)
+).length;
+const totalCardsCount = SAMPLE_FLASHCARDS.length;
 
-  const mcqAnsweredIds = Object.keys(state.mcqAnswers);
+const mcqAnsweredIds = SAMPLE_MCQS
+  .filter((q) => state.mcqAnswers[q.id] !== undefined)
+  .map((q) => q.id);
   const mcqCorrectCount = useMemo(() => {
     return SAMPLE_MCQS.filter((q) => state.mcqAnswers[q.id] === q.correctIndex).length;
   }, [state.mcqAnswers]);
