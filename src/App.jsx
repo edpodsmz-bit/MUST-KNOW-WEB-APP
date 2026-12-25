@@ -595,6 +595,18 @@ const mcqAnsweredIds = SAMPLE_MCQS
     showToast('Quiz reset — fresh attempt ready!', 'cyan');
   };
 
+const retryCurrentTopicMcqs = () => {
+  const idsToClear = new Set(filteredMcqs.map((q) => q.id));
+  setState((prev) => {
+    const nextAnswers = { ...prev.mcqAnswers };
+    idsToClear.forEach((id) => delete nextAnswers[id]);
+    const nextFlagged = prev.mcqFlagged.filter((id) => !idsToClear.has(id));
+    return { ...prev, mcqAnswers: nextAnswers, mcqFlagged: nextFlagged };
+  });
+  setMcqIndex(0);
+  showToast('Topic reset — ready to practice again!', 'cyan');
+};
+
   const saveProfileName = () => {
     const cleaned = nameInput.trim() || 'Dr. Aspirant';
     setState((prev) => ({ ...prev, profile: { ...prev.profile, name: cleaned } }));
