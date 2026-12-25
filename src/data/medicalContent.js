@@ -1722,8 +1722,8 @@ options: [
 correctIndex: 1,
 explanation: ‘A retrocardiac air-fluid level is a characteristic radiological finding associated with hiatal hernia.’,
 pearl: ‘Hiatal hernia → Retrocardiac air-fluid level.’,
-},
-],
+}
+]
 }
  ];
 
