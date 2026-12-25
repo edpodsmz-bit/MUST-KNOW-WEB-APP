@@ -1408,37 +1408,51 @@ const retryCurrentTopicMcqs = () => {
         </div>
 
         {/* Video Topic Layer */}
-        {mcqSubject !== 'All' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {mcqVideoTopics.map((video) => {
-              const topicMcqs = SAMPLE_MCQS.filter((q) => q.videoId === video.id);
-              const answered = topicMcqs.filter(
-                (q) => state.mcqAnswers[q.id] !== undefined
-              ).length;
-              const active = mcqVideoId === video.id;
+      {/* Video Topic Layer (only shown before a topic is picked) */}
+{mcqSubject !== 'All' && mcqVideoId === 'All' && (
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+    {mcqVideoTopics.map((video) => {
+      const topicMcqs = SAMPLE_MCQS.filter((q) => q.videoId === video.id);
+      const answered = topicMcqs.filter(
+        (q) => state.mcqAnswers[q.id] !== undefined
+      ).length;
 
-              return (
-                <button
-                  key={video.id}
-                  type="button"
-                  onClick={() => setMcqVideoId(video.id)}
-                  className={`text-left p-3.5 rounded-2xl border transition-all ${
-                    active
-                      ? 'bg-emerald-500/15 border-emerald-400 text-white'
-                      : 'bg-[#0F1E36] border-[#1E3354] text-slate-200 hover:border-cyan-400/50'
-                  }`}
-                >
-                  <div className="text-xs font-bold leading-snug">{video.topic}</div>
-                  <div className="text-[11px] text-slate-400 mt-1">
-                    {topicMcqs.length > 0
-                      ? `${answered}/${topicMcqs.length} answered`
-                      : 'Coming soon (0/10)'}
-                  </div>
-                </button>
-              );
-            })}
+      return (
+        <button
+          key={video.id}
+          type="button"
+          onClick={() => {
+            setMcqVideoId(video.id);
+            setMcqIndex(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="text-left p-3.5 rounded-2xl border transition-all bg-[#0F1E36] border-[#1E3354] text-slate-200 hover:border-cyan-400/50"
+        >
+          <div className="text-xs font-bold leading-snug">{video.topic}</div>
+          <div className="text-[11px] text-slate-400 mt-1">
+            {topicMcqs.length > 0
+              ? `${answered}/${topicMcqs.length} answered`
+              : 'Coming soon (0/10)'}
           </div>
-        )}
+        </button>
+      );
+    })}
+  </div>
+)}
+
+{/* Back to Topics button (shown while inside a topic) */}
+{mcqSubject !== 'All' && mcqVideoId !== 'All' && (
+  <button
+    type="button"
+    onClick={() => {
+      setMcqVideoId('All');
+      setShowMcqPalette(false);
+    }}
+    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F1E36] border border-[#1E3354] hover:border-cyan-400/50 text-xs font-semibold text-cyan-300"
+  >
+    <ChevronLeft className="w-4 h-4" /> Back to Topics
+  </button>
+)}
 
         {/* Jump Palette */}
         {showMcqPalette && (
