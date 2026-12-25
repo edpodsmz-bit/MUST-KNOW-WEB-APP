@@ -103,9 +103,9 @@ const INITIAL_STATE = {
     targetExam: 'NEET PG',
     dailyGoal: 3,
   },
-  completedVideos: ['vid-7'],
-  reviewedFlashcards: ['fc-1', 'fc-7'],
-  masteredFlashcards: ['fc-7'],
+  completedVideos: [],
+reviewedFlashcards: [],
+masteredFlashcards: [],
   mcqAnswers: {}, // { [mcqId]: selectedOptionIndex }
   mcqFlagged: [],
   mcqBestScore: 0,
