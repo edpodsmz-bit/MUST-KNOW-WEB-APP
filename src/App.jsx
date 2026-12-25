@@ -1481,7 +1481,46 @@ const retryCurrentTopicMcqs = () => {
             </div>
           </div>
         )}
+{/* Topic Completion Summary */}
+{mcqVideoId !== 'All' &&
+  filteredMcqs.length > 0 &&
+  subjectAnswered === filteredMcqs.length && (() => {
+    const wrongCount = filteredMcqs.length - subjectScoreRight;
+    const topicPct = Math.round((subjectScoreRight / filteredMcqs.length) * 100);
+    return (
+      <div className="rounded-3xl bg-gradient-to-br from-[#0F2444] to-[#0A1628] border border-cyan-500/40 p-5 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+              Topic Complete
+            </p>
+            <h2 className="text-base font-bold text-white mt-0.5">
+              {subjectScoreRight}/{filteredMcqs.length} Correct ({topicPct}%)
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={retryCurrentTopicMcqs}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold shrink-0"
+          >
+            <RotateCcw className="w-3.5 h-3.5" /> Practice Again
+          </button>
+        </div>
 
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-center">
+            <div className="text-xl font-extrabold text-emerald-400">{subjectScoreRight}</div>
+            <div className="text-[11px] text-slate-300">Correct</div>
+          </div>
+          <div className="rounded-2xl bg-red-500/10 border border-red-500/30 p-3 text-center">
+            <div className="text-xl font-extrabold text-red-400">{wrongCount}</div>
+            <div className="text-[11px] text-slate-300">Wrong</div>
+          </div>
+        </div>
+      </div>
+    );
+  })()}
+  
         {/* Active MCQ Card */}
         {!currentMcq && (
           <div className="rounded-3xl bg-[#0F1E36] border border-[#1E3354] p-8 text-center text-sm text-slate-400">
