@@ -1727,7 +1727,7 @@ export const LESSONS = [
     ],
   },
 
-  {
+    {
     video: {
       id: 'vid-rad-9',
       title: 'Must-Know 9 GI RADIOLOGY – UNIFIED PART 3',
@@ -1768,85 +1768,13 @@ export const LESSONS = [
     },
     flashcards: [
       {
-        id: 'fc-rad-9-1',
+        id: 'fc-rad-img-9',
         exam: 'NEET PG',
         frontImage: './cards/RAD-9-B.png',
         backImage: './cards/RAD-9-F.png',
-        question: 'What are the ultrasound diagnostic measurements in congenital hypertrophic pyloric stenosis?',
-        answer: 'Pyloric length >16 mm and muscle thickness >4 mm.',
-        pearl: 'USG is the investigation of choice.',
-      },
-      {
-        id: 'fc-rad-9-2',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'Projectile non-bilious vomiting with a Single Bubble Sign suggests which condition?',
-        answer: 'Congenital hypertrophic pyloric stenosis.',
-        pearl: 'Remember: Non-bilious vomiting.',
-      },
-      {
-        id: 'fc-rad-9-3',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'Double Bubble Sign is seen in which congenital GI obstruction, and what is its association?',
-        answer: "Duodenal atresia; associated with Down's Syndrome.",
-        pearl: 'Duodenal atresia presents with bilious vomiting.',
-      },
-      {
-        id: 'fc-rad-9-4',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'Triple Bubble Sign is characteristic of which condition?',
-        answer: 'Jejunal atresia.',
-        pearl: 'Three visible air bubbles.',
-      },
-      {
-        id: 'fc-rad-9-5',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'What are the characteristic imaging signs of midgut volvulus on upper GI contrast study and CT?',
-        answer: 'Cork-Screw Sign on upper GI Gastrograffin study; Whirlpool Sign on CT.',
-        pearl: 'Treatment: Ladd Procedure.',
-      },
-      {
-        id: 'fc-rad-9-6',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'What is the classic chest X-ray finding in pneumoperitoneum?',
-        answer: 'Air under the diaphragm on erect PA chest X-ray.',
-        pearl: 'Clinical presentation includes abdominal pain, guarding and rigidity.',
-      },
-      {
-        id: 'fc-rad-9-7',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'Which X-ray position is used to detect pneumoperitoneum when the patient is too sick to stand?',
-        answer: 'Left Lateral Decubitus position.',
-        pearl: 'CECT + oral contrast is listed as the most sensitive investigation.',
-      },
-      {
-        id: 'fc-rad-9-8',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'Which contrast agent is contraindicated in cases of perforation?',
-        answer: 'Barium.',
-        pearl: 'Remember the contraindication in GI perforation.',
-      },
-      {
-        id: 'fc-rad-9-9',
-        exam: 'NEET PG',
-        frontImage: './cards/RAD-9-B.png',
-        backImage: './cards/RAD-9-F.png',
-        question: 'What is the characteristic X-ray sign of Stage 3b necrotizing enterocolitis?',
-        answer: 'Football Sign due to pneumoperitoneum.',
-        pearl: 'Neonatal abdominal X-ray: Supine position.',
+        question: 'Recall the imaging signs of pyloric stenosis, duodenal & jejunal atresia, midgut volvulus, pneumoperitoneum and NEC.',
+        answer: "Pyloric stenosis: length >16 mm, thickness >4 mm. Duodenal atresia: Double Bubble (Down's). Jejunal atresia: Triple Bubble. Midgut volvulus: Cork-Screw (UGI) / Whirlpool (CT). Pneumoperitoneum: air under diaphragm (Left Lateral Decubitus if too sick). NEC Stage 3b: Football Sign.",
+        pearl: 'Barium is contraindicated in perforation; Ladd Procedure for midgut volvulus.',
       },
     ],
     mcqs: [
@@ -2002,11 +1930,6 @@ export const LESSONS = [
       },
     ],
   },
-
- 
-
- 
-
  ];
 
 // Auto-generated exports (no need to edit below when adding a new lesson)
