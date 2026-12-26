@@ -1323,18 +1323,20 @@ const retryCurrentTopicMcqs = () => {
                       </button>
                     )}
                     {!isMastered && (
-                      <button
-                        type="button"
-                        onClick={() => advanceRevisionStage(item.id)}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 ${
-                          due
-                            ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
-                            : 'bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-cyan-500/30'
-                        }`}
-                      >
-                        Complete {currentStageObj.label}
-                      </button>
-                    )}
+  <button
+    type="button"
+    onClick={() => advanceRevisionStage(item.id)}
+    disabled={!due}
+    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+      due
+        ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 active:scale-95'
+        : 'bg-slate-800/60 text-slate-500 border border-slate-700 cursor-not-allowed'
+    }`}
+  >
+    {due ? `Complete ${currentStageObj.label}` : getRelativeDayLabel(item.nextDueDate)}
+  </button>
+)}
+
                   </div>
                 </div>
               </div>
