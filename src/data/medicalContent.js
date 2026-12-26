@@ -9,6 +9,7 @@ import mk7 from './mk-7';
 import mk8 from './mk-8';
 import mk9 from './mk-9';
 import mk10 from './mk-10';
+import mk11 from './mk-11';
 
 export const SUBJECTS = [
   'All',
@@ -47,6 +48,7 @@ export const LESSONS = [
   mk8,
   mk9,
   mk10,
+  mk11,
 ];
 
 // Auto-generated exports (no need to edit below when adding a new lesson)
