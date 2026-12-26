@@ -1141,6 +1141,24 @@ const retryCurrentTopicMcqs = () => {
     );
   };
 
+        {/* Watch Linked Video Button */}
+        {currentFlashcard && (() => {
+          const linkedVideo = SAMPLE_VIDEOS.find(
+            (v) => v.id === currentFlashcard.videoId
+          );
+          if (!linkedVideo) return null;
+          return (
+            <button
+              type="button"
+              onClick={() => setSelectedVideo(linkedVideo)}
+              className="w-full py-3 rounded-2xl bg-[#0F1E36] border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+            >
+              <PlayCircle className="w-4 h-4" />
+              Watch Video Lesson
+            </button>
+          );
+        })()}
+        
   const renderSpacedRepetition = () => (
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
