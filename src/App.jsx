@@ -1295,7 +1295,7 @@ const retryCurrentTopicMcqs = () => {
                 <div className="mt-4 flex items-center gap-1.5">
                   {STAGE_DAYS.map((d, idx) => {
                     const done = item.completedStages.includes(idx) || isMastered;
-                    const active = !isMastered && item.stageIndex === idx;
+                    const active = !isMastered && item.stageIndex === idx && due;
                     return (
                       <div key={d} className="flex-1">
                         <div
