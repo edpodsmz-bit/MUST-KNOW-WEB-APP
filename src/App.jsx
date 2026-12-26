@@ -1137,10 +1137,7 @@ const retryCurrentTopicMcqs = () => {
             Next <ChevronRight className="w-4 h-4" />
           </button>
         </div>
-      </div>
-    );
-  };
-
+        
         {/* Watch Linked Video Button */}
         {currentFlashcard && (() => {
           const linkedVideo = SAMPLE_VIDEOS.find(
@@ -1158,6 +1155,10 @@ const retryCurrentTopicMcqs = () => {
             </button>
           );
         })()}
+      </div>
+    );
+  };
+
         
   const renderSpacedRepetition = () => (
     <div className="space-y-4">
