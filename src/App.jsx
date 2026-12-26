@@ -1018,7 +1018,7 @@ const retryCurrentTopicMcqs = () => {
             onKeyDown={(e) => {
               if (e.key === 'Enter') setFcRevealed((r) => !r);
             }}
-            className={`cursor-pointer select-none min-h-[290px] sm:min-h-[320px] rounded-3xl p-5 sm:p-7 border transition-all duration-300 flex flex-col justify-between shadow-xl active:scale-[0.99] ${
+            className={`cursor-pointer select-none min-h-[290px] sm:min-h-[320px] rounded-2xl p-2 sm:p-4 border transition-all duration-300 flex flex-col justify-between shadow-xl active:scale-[0.99] ${
               fcRevealed
                 ? 'bg-gradient-to-br from-[#0F2440] to-[#0A1628] border-cyan-400/60'
                 : 'bg-gradient-to-br from-[#0F1E36] to-[#0A1628] border-[#1E3354] hover:border-cyan-500/40'
@@ -1040,7 +1040,7 @@ const retryCurrentTopicMcqs = () => {
               )}
             </div>
 
-            <div className="my-6">
+            <div className="my-2">
               <p className="text-[11px] uppercase tracking-widest font-bold text-slate-400 mb-2">
                 {fcRevealed ? 'Answer & Clinical Pearl' : `Question • ${currentFlashcard.topic}`}
               </p>
@@ -1051,7 +1051,7 @@ const retryCurrentTopicMcqs = () => {
                     <img
                       src={currentFlashcard.frontImage}
                       alt={currentFlashcard.question || 'Flashcard front'}
-                      className="w-full max-h-72 object-contain rounded-2xl bg-[#060E1E] border border-[#1E3354]"
+                      className="w-full h-auto rounded-xl"
                     />
                   )}
                   {currentFlashcard.question && (
@@ -1066,7 +1066,7 @@ const retryCurrentTopicMcqs = () => {
                     <img
                       src={currentFlashcard.backImage}
                       alt={currentFlashcard.answer || 'Flashcard back'}
-                      className="w-full max-h-72 object-contain rounded-2xl bg-[#060E1E] border border-cyan-500/30"
+                      className="w-full h-auto rounded-xl"
                     />
                   )}
                   {currentFlashcard.answer && (
