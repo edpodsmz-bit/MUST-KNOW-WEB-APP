@@ -502,7 +502,7 @@ const mcqAnsweredIds = SAMPLE_MCQS
   const advanceRevisionStage = (revId) => {
     setState((prev) => {
       const revisions = prev.revisions.map((r) => {
-        if (r.id !== revId || r.stageIndex >= 4) return r;
+        if (r.id !== revId || r.stageIndex >= 4 || !isDueOrOverdue(r.nextDueDate)) return r;
         const doneStage = r.stageIndex;
         const nextStage = doneStage + 1;
         const completedStages = Array.from(new Set([...r.completedStages, doneStage]));
