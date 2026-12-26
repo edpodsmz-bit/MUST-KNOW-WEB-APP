@@ -866,6 +866,48 @@ const retryCurrentTopicMcqs = () => {
           </p>
         </div>
       </div>
+      
+            {/* Concept Videos Folder Box */}
+      {(() => {
+        const conceptCount = SAMPLE_VIDEOS.filter(
+          (v) => v.subject === 'Concept Videos'
+        ).length;
+        const isActive = videoSubject === 'Concept Videos';
+        return (
+          <button
+            type="button"
+            onClick={() => {
+              setVideoSubject(isActive ? 'All' : 'Concept Videos');
+              setVideoSearch('');
+            }}
+            className={`w-full rounded-2xl border p-4 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] ${
+              isActive
+                ? 'bg-gradient-to-r from-cyan-500/20 to-red-500/15 border-cyan-400 shadow-lg'
+                : 'bg-gradient-to-r from-[#0F2444] to-[#0F1E36] border-[#1E3354] hover:border-cyan-400/60'
+            }`}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0">
+                <PlayCircle className="w-5 h-5 text-cyan-300" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-white truncate">
+                  Concept Videos
+                </div>
+                <div className="text-xs text-slate-400 mt-0.5">
+                  {conceptCount > 0
+                    ? `${conceptCount} ${conceptCount === 1 ? 'video' : 'videos'} • Core fundamentals`
+                    : 'Coming soon • Core fundamentals'}
+                </div>
+              </div>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-cyan-300">
+              {isActive ? 'Show All' : 'Open'}
+              <ChevronRight className="w-4 h-4" />
+            </span>
+          </button>
+        );
+      })()}
 
       {/* Search Bar */}
       <div className="relative">
