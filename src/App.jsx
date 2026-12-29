@@ -130,6 +130,7 @@ export default function App() {
 
   // Video Library state
   const [videoSubject, setVideoSubject] = useState('All');
+  const [videoSeries, setVideoSeries] = useState('All');
   const [videoSearch, setVideoSearch] = useState('');
   const [selectedVideo, setSelectedVideo] = useState(null);
 
@@ -286,15 +287,17 @@ const mcqAnsweredIds = SAMPLE_MCQS
   const filteredVideos = useMemo(() => {
     return SAMPLE_VIDEOS.filter((v) => {
       const matchSubj = videoSubject === 'All' || v.subject === videoSubject;
+      const matchSeries = videoSeries === 'All' || v.series === videoSeries;
       const q = videoSearch.trim().toLowerCase();
       const matchQuery =
         !q ||
         v.title.toLowerCase().includes(q) ||
         v.topic.toLowerCase().includes(q) ||
-        v.subject.toLowerCase().includes(q);
-      return matchSubj && matchQuery;
+        v.subject.toLowerCase().includes(q) ||
+        (v.series || '').toLowerCase().includes(q);
+      return matchSubj && matchSeries && matchQuery;
     });
-  }, [videoSubject, videoSearch]);
+  }, [videoSubject, videoSeries, videoSearch]);
 
   const flashcardTopics = useMemo(() => {
     return ['All', ...Array.from(new Set(SAMPLE_FLASHCARDS.map((c) => c.subject)))];
@@ -844,6 +847,7 @@ const retryCurrentTopicMcqs = () => {
               type="button"
               onClick={() => {
                 setVideoSubject(subj);
+                setVideoSeries('All');
                 setActiveTab('videos');
               }}
               className="px-3.5 py-2 rounded-xl bg-[#0F1E36] border border-[#1E3354] hover:border-cyan-400/60 hover:text-cyan-300 text-xs font-semibold text-slate-200 transition-all"
@@ -866,8 +870,8 @@ const retryCurrentTopicMcqs = () => {
           </p>
         </div>
       </div>
-      
-            {/* Concept Videos Folder Box */}
+
+      {/* Concept Videos Folder Box */}
       {(() => {
         const conceptCount = SAMPLE_VIDEOS.filter(
           (v) => v.subject === 'Concept Videos'
@@ -878,6 +882,7 @@ const retryCurrentTopicMcqs = () => {
             type="button"
             onClick={() => {
               setVideoSubject(isActive ? 'All' : 'Concept Videos');
+              setVideoSeries('All');
               setVideoSearch('');
             }}
             className={`w-full rounded-2xl border p-4 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] ${
@@ -906,6 +911,50 @@ const retryCurrentTopicMcqs = () => {
               <ChevronRight className="w-4 h-4" />
             </span>
           </button>
+        );
+      })()}
+
+      {/* ECG Series Sub-Folder (shown when Concept Videos is open) */}
+      {videoSubject === 'Concept Videos' && (() => {
+        const ecgCount = SAMPLE_VIDEOS.filter(
+          (v) => v.subject === 'Concept Videos' && v.series === 'ECG Series'
+        ).length;
+        const isEcgActive = videoSeries === 'ECG Series';
+        return (
+          <div className="pl-3">
+            <button
+              type="button"
+              onClick={() => {
+                setVideoSeries(isEcgActive ? 'All' : 'ECG Series');
+                setVideoSearch('');
+              }}
+              className={`w-full rounded-2xl border p-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] ${
+                isEcgActive
+                  ? 'bg-gradient-to-r from-red-500/20 to-cyan-500/15 border-red-400 shadow-md'
+                  : 'bg-[#0F1E36] border-[#1E3354] hover:border-red-400/60'
+              }`}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-red-500/20 border border-red-400/40 flex items-center justify-center shrink-0">
+                  <PlayCircle className="w-5 h-5 text-red-300" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-white truncate">
+                    ECG Series
+                  </div>
+                  <div className="text-xs text-slate-400 mt-0.5">
+                    {ecgCount > 0
+                      ? `${ecgCount} ${ecgCount === 1 ? 'video' : 'videos'} • ECG fundamentals`
+                      : 'Coming soon • ECG fundamentals'}
+                  </div>
+                </div>
+              </div>
+              <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-red-300">
+                {isEcgActive ? 'Back' : 'Open'}
+                <ChevronRight className="w-4 h-4" />
+              </span>
+            </button>
+          </div>
         );
       })()}
 
@@ -939,7 +988,10 @@ const retryCurrentTopicMcqs = () => {
             <button
               key={subj}
               type="button"
-              onClick={() => setVideoSubject(subj)}
+              onClick={() => {
+                setVideoSubject(subj);
+                setVideoSeries('All');
+              }}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                 active
                   ? 'bg-cyan-500 text-slate-950'
@@ -967,6 +1019,7 @@ const retryCurrentTopicMcqs = () => {
             type="button"
             onClick={() => {
               setVideoSubject('All');
+              setVideoSeries('All');
               setVideoSearch('');
             }}
             className="mt-3 px-4 py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-semibold"
