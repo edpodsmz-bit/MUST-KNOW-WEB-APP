@@ -10,6 +10,17 @@ import mk8 from './mk-8';
 import mk9 from './mk-9';
 import mk10 from './mk-10';
 import mk11 from './mk-11';
+import mk11 from './mk-12';
+import mk11 from './mk-13';
+import mk11 from './mk-14';
+
+
+import CONCEPT_VIDEOS from './concept-videos';
+
+export const SAMPLE_VIDEOS = [
+  ...LESSONS.map((lesson) => lesson.video),
+  ...CONCEPT_VIDEOS,
+];
 
 export const SUBJECTS = [
   'All',
