@@ -17,11 +17,6 @@ import mk11 from './mk-14';
 
 import CONCEPT_VIDEOS from './concept-videos';
 
-export const SAMPLE_VIDEOS = [
-  ...LESSONS.map((lesson) => lesson.video),
-  ...CONCEPT_VIDEOS,
-];
-
 export const SUBJECTS = [
   'All',
   'Anatomy',
@@ -60,6 +55,9 @@ export const LESSONS = [
   mk9,
   mk10,
   mk11,
+  mk12,
+  mk13,
+  mk14,
 ];
 
 // Auto-generated exports (no need to edit below when adding a new lesson)
