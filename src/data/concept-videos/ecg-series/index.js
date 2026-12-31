@@ -5,7 +5,7 @@ const ECG_SERIES = [
     series: 'ECG Series',
     subject: 'Concept Videos',
     topic: 'ECG Series',
-    url: 'https://www.instagram.com/edpods__/reel/Dhh8-ULNrje/',
+    url: 'https://www.instagram.com/edpods__/reel/Dhh80YitpiR/',
   },
   {
     id: 'ecg-2',
@@ -14,6 +14,22 @@ const ECG_SERIES = [
     subject: 'Concept Videos',
     topic: 'ECG Series',
     url: 'https://www.instagram.com/edpods__/reel/Dhh8-ULNrje/',
+  },
+  {
+    id: 'ecg-3',
+    title: 'ECG Part 3',
+    series: 'ECG Series',
+    subject: 'Concept Videos',
+    topic: 'ECG Series',
+    url: 'https://www.instagram.com/edpods__/reel/DhlPtm1NYri/',
+  },
+  {
+    id: 'ecg-4',
+    title: 'ECG Part 4',
+    series: 'ECG Series',
+    subject: 'Concept Videos',
+    topic: 'ECG Series',
+    url: 'https://www.instagram.com/edpods__/reel/DhlP9kStjY6/',
   },
 ];
 
