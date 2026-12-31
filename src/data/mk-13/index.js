@@ -33,8 +33,8 @@ export default {
     {
       id: 'fc-rad-img-13',
       exam: 'NEET PG',
-      frontImage: './cards/RAD-13-B.png',
-      backImage: './cards/RAD-13-F.png',
+      frontImage: './cards/91AD960B-8383-45C8-BBAE-C4AB4C1F0241.png',
+      backImage: './cards/6B9B9AE2-C209-45C0-82AD-1AB1D002FD8C.png',
       question: '',
       answer: '',
       pearl: '',
