@@ -40,7 +40,7 @@ export default {
       id: 'fc-rad-img-11',
       exam: 'NEET PG',
       frontImage: './cards/RAD-11-B.png',
-      backImage: './cards/RAD-11-F.png',
+      backImage: './cards/577F33DB-7DA7-4CA0-8579-69E117C4C6A4.png',
       question: '',
       answer: '',
       pearl: '',
